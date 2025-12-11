@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Config with secrets
+config.env
+*.env
+
+# Data folder - exclude all data files
+Data/
+
+# Temporary files
+*.tmp
+*.log
+
+# Conversion scripts (temporary)
+convert_md_to_pdf.py
+convert_md_to_html.py
+convert_md_to_pdf_direct.py
+
+# Excel temporary files
+~$*.xlsx
+~$*.xls
+
+# Python cache
+Misc_Code/__pycache__/
+Code/__pycache__/
+

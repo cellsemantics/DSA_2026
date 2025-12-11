@@ -1,0 +1,1029 @@
+item_code,sku_master_info,total_4month_demand,ksa_month1_demand,ksa_month2_demand,ksa_month3_demand,ksa_month4_demand,ksa_forecast_qty,ksa_rationalized_qty,ksa_stock,ksa_reorder_qty,ksa_budget,uae_month1_demand,uae_month2_demand,uae_month3_demand,uae_month4_demand,uae_forecast_qty,uae_rationalized_qty,uae_stock,uae_reorder_qty,uae_budget,omn_month1_demand,omn_month2_demand,omn_month3_demand,omn_month4_demand,omn_forecast_qty,omn_rationalized_qty,omn_stock,omn_reorder_qty,omn_budget,qtr_month1_demand,qtr_month2_demand,qtr_month3_demand,qtr_month4_demand,qtr_forecast_qty,qtr_rationalized_qty,qtr_stock,qtr_reorder_qty,qtr_budget,avg_cost,total_rationalized_qty,total_reorder_qty,total_budget,in_transit,Reasoning
+031JSN1000087,"{
+  ""item_code"": ""031JSN1000087"",
+  ""description"": ""DEMARCUS CORNER SOFA SET"",
+  ""department"": ""Sofa & Seating"",
+  ""group_value"": ""Corner Sofa"",
+  ""sub_group"": ""Corner Sofa Set"",
+  ""pcode"": ""K"",
+  ""hem"": ""Mid"",
+  ""lead_time_days"": 120,
+  ""territories"": {
+    ""OMN"": {
+      ""csrot"": ""OMN"",
+      ""department"": ""Sofa & Seating"",
+      ""description"": ""DEMARCUS CORNER SOFA SET"",
+      ""group_value"": ""Corner Sofa"",
+      ""hem"": ""High"",
+      ""hem_description"": ""Target price level of product (high-end)"",
+      ""item_code"": ""031JSN1000087"",
+      ""pcode"": ""K"",
+      ""pcode_description"": ""Key Lines - will be continued for longer period - called CORE LINES"",
+      ""sub_group"": ""Corner Sofa Set""
+    },
+    ""QTR"": {
+      ""csrot"": ""QTR"",
+      ""department"": ""Sofa & Seating"",
+      ""description"": ""DEMARCUS CORNER SOFA SET"",
+      ""group_value"": ""Corner Sofa"",
+      ""hem"": ""Mid"",
+      ""hem_description"": ""Target price level of product (mid-level)"",
+      ""item_code"": ""031JSN1000087"",
+      ""pcode"": ""K"",
+      ""pcode_description"": ""Key Lines - will be continued for longer period - called CORE LINES"",
+      ""sub_group"": ""Corner Sofa Set""
+    },
+    ""UAE"": {
+      ""csrot"": ""UAE"",
+      ""department"": ""Sofa & Seating"",
+      ""description"": ""DEMARCUS CORNER SOFA SET"",
+      ""group_value"": ""Corner Sofa"",
+      ""hem"": ""Mid"",
+      ""hem_description"": ""Target price level of product (mid-level)"",
+      ""item_code"": ""031JSN1000087"",
+      ""pcode"": ""K"",
+      ""pcode_description"": ""Key Lines - will be continued for longer period - called CORE LINES"",
+      ""sub_group"": ""Corner Sofa Set""
+    },
+    ""KSA"": {
+      ""csrot"": ""KSA"",
+      ""department"": ""Sofa & Seating"",
+      ""description"": ""DEMARCUS CORNER SOFA SET"",
+      ""group_value"": ""Corner Sofa"",
+      ""hem"": ""High"",
+      ""hem_description"": ""Target price level of product (high-end)"",
+      ""item_code"": ""031JSN1000087"",
+      ""pcode"": ""K"",
+      ""pcode_description"": ""Key Lines - will be continued for longer period - called CORE LINES"",
+      ""sub_group"": ""Corner Sofa Set""
+    }
+  },
+  ""avg_cost"": 2747.83,
+  ""avg_sales"": 5378.91,
+  ""avg_margin_pct"": -787.73,
+  ""past_sales_data"": {
+    ""total_30d_qty"": 560,
+    ""total_90d_qty"": 2032,
+    ""total_90d_sales"": 8945547.200000001,
+    ""by_territory"": {
+      ""KSA"": {
+        ""qty_30d"": 0,
+        ""qty_90d"": 96,
+        ""sales_30d"": 0.0,
+        ""sales_90d"": 500785.92,
+        ""daily_rate_30d"": 0,
+        ""daily_rate_90d"": 1.07
+      },
+      ""UAE"": {
+        ""qty_30d"": 528,
+        ""qty_90d"": 1568,
+        ""sales_30d"": 2226353.68,
+        ""sales_90d"": 6646313.28,
+        ""daily_rate_30d"": 17.6,
+        ""daily_rate_90d"": 17.42
+      },
+      ""OMN"": {
+        ""qty_30d"": 24,
+        ""qty_90d"": 176,
+        ""sales_30d"": 114360.0,
+        ""sales_90d"": 838640.0,
+        ""daily_rate_30d"": 0.8,
+        ""daily_rate_90d"": 1.96
+      },
+      ""QTR"": {
+        ""qty_30d"": 8,
+        ""qty_90d"": 192,
+        ""sales_30d"": 39992.0,
+        ""sales_90d"": 959808.0,
+        ""daily_rate_30d"": 0.27,
+        ""daily_rate_90d"": 2.13
+      }
+    }
+  }
+}",2565,50,60,70,40,220,80,0,80,219826.4,500,600,700,400,2200,1357,1288,69,189600.27,20,25,30,15,90,90,0,90,247304.7,10,15,20,10,55,55,0,55,151130.65,2747.83,1582,294,807862.02,0,"OVERALL APPROACH: My overall forecasting strategy is to start with the historical baseline and adjust for seasonal and trend factors while being extremely conservative due to the negative margin. Given the historical margin of -787.73%, I decreased the forecast because the product is not profitable, and any aggressive forecasting could lead to financial losses. Product-seasonal alignment shows moderate to high demand in November and December due to pre-holiday and holiday seasons, while January typically sees lower demand. Product-trend alignment indicates that the product's modern design and neutral colors align with current market trends, justifying slight increases in demand forecasts. Stock availability considerations reveal that KSA, OMN, and QTR are out of stock, suggesting potential demand that isn't currently being met. Keyword safety being HIGH suggests a conservative approach to avoid overestimating demand. KSA ANALYSIS: Historical performance shows 0 sales in the last 30 days and 96 in the last 90 days, indicating a stockout situation. Current stock is 0, confirming out-of-stock status. Seasonal adjustments for KSA consider moderate demand in October, increasing in November and December, and dropping in January. Trend adjustments are minimal due to the negative margin. Monthly forecast rationale: Month 1: October - Conservative estimate due to stockout. Month 2: November - Slight increase for pre-holiday demand. Month 3: December - Peak demand, but still conservative. Month 4: January - Post-holiday drop. Country summary: Total 4-month forecast is 220 units, driven by potential unmet demand and seasonal factors. UAE ANALYSIS: Historical performance shows strong sales with 528 units in the last 30 days and 1568 in the last 90 days. Current stock is 1288 units, indicating good availability. Seasonal adjustments reflect high demand in November and December. Trend adjustments are positive due to alignment with market trends. Monthly forecast rationale: Month 1: October - Strong demand expected. Month 2: November - Increase for pre-holiday. Month 3: December - Peak holiday demand. Month 4: January - Post-holiday decline. Country summary: Total 4-month forecast is 2200 units, driven by strong historical sales and seasonal peaks. OMN ANALYSIS: Historical performance shows 24 units in the last 30 days and 176 in the last 90 days, with current stock at 0, indicating a stockout. Seasonal adjustments consider moderate demand increases in November and December. Trend adjustments are minimal due to the negative margin. Monthly forecast rationale: Month 1: October - Conservative due to stockout. Month 2: November - Slight increase for pre-holiday. Month 3: December - Peak demand, but conservative. Month 4: January - Post-holiday drop. Country summary: Total 4-month forecast is 90 units, driven by potential unmet demand and seasonal factors. QTR ANALYSIS: Historical performance shows 8 units in the last 30 days and 192 in the last 90 days, with current stock at 0, indicating a stockout. Seasonal adjustments consider moderate demand increases in November and December. Trend adjustments are minimal due to the negative margin. Monthly forecast rationale: Month 1: October - Conservative due to stockout. Month 2: November - Slight increase for pre-holiday. Month 3: December - Peak demand, but conservative. Month 4: January - Post-holiday drop. Country summary: Total 4-month forecast is 55 units, driven by potential unmet demand and seasonal factors."
+081COVC180200,"{
+  ""item_code"": ""081COVC180200"",
+  ""description"": ""CROWN WORRY FREE MICRO POCKETED HIGH RESILENT W/VISCO GEL BOX TOP 32 CM 180X200"",
+  ""department"": ""Mattress"",
+  ""group_value"": ""Micro Pocketed Spring"",
+  ""sub_group"": ""Visco Gel Foam"",
+  ""pcode"": ""C"",
+  ""hem"": ""Mid"",
+  ""lead_time_days"": 120,
+  ""territories"": {
+    ""OMN"": {
+      ""csrot"": ""OMN"",
+      ""department"": ""Mattress"",
+      ""description"": ""CROWN WORRY FREE MICRO POCKETED HIGH RESILENT W/VISCO GEL BOX TOP 32 CM 180X200"",
+      ""group_value"": ""Micro Pocketed Spring"",
+      ""hem"": ""High"",
+      ""hem_description"": ""Target price level of product (high-end)"",
+      ""item_code"": ""081COVC180200"",
+      ""pcode"": ""C"",
+      ""pcode_description"": ""Continued Lines \u2013 will be continued for longer period - called CORE LINES"",
+      ""sub_group"": ""Visco Gel Foam""
+    },
+    ""QTR"": {
+      ""csrot"": ""QTR"",
+      ""department"": ""Mattress"",
+      ""description"": ""CROWN WORRY FREE MICRO POCKETED HIGH RESILENT W/VISCO GEL BOX TOP 32 CM 180X200"",
+      ""group_value"": ""Micro Pocketed Spring"",
+      ""hem"": ""Mid"",
+      ""hem_description"": ""Target price level of product (mid-level)"",
+      ""item_code"": ""081COVC180200"",
+      ""pcode"": ""C"",
+      ""pcode_description"": ""Continued Lines \u2013 will be continued for longer period - called CORE LINES"",
+      ""sub_group"": ""Visco Gel Foam""
+    },
+    ""UAE"": {
+      ""csrot"": ""UAE"",
+      ""department"": ""Mattress"",
+      ""description"": ""CROWN WORRY FREE MICRO POCKETED HIGH RESILENT W/VISCO GEL BOX TOP 32 CM 180X200"",
+      ""group_value"": ""Micro Pocketed Spring"",
+      ""hem"": ""Mid"",
+      ""hem_description"": ""Target price level of product (mid-level)"",
+      ""item_code"": ""081COVC180200"",
+      ""pcode"": ""C"",
+      ""pcode_description"": ""Continued Lines \u2013 will be continued for longer period - called CORE LINES"",
+      ""sub_group"": ""Visco Gel Foam""
+    },
+    ""KSA"": {
+      ""csrot"": ""KSA"",
+      ""department"": ""Mattress"",
+      ""description"": ""CROWN WORRY FREE MICRO POCKETED HIGH RESILENT W/VISCO GEL BOX TOP 32 CM 180X200"",
+      ""group_value"": ""Micro Pocketed Spring"",
+      ""hem"": ""Mid"",
+      ""hem_description"": ""Target price level of product (mid-level)"",
+      ""item_code"": ""081COVC180200"",
+      ""pcode"": ""C"",
+      ""pcode_description"": ""Continued Lines \u2013 will be continued for longer period - called CORE LINES"",
+      ""sub_group"": ""Visco Gel Foam""
+    }
+  },
+  ""avg_cost"": 909.17,
+  ""avg_sales"": 1811.06,
+  ""avg_margin_pct"": -1009.93,
+  ""past_sales_data"": {
+    ""total_30d_qty"": 1104,
+    ""total_90d_qty"": 4320,
+    ""total_90d_sales"": 6689397.199999999,
+    ""by_territory"": {
+      ""KSA"": {
+        ""qty_30d"": 32,
+        ""qty_90d"": 96,
+        ""sales_30d"": 59845.91999999999,
+        ""sales_90d"": 184591.60000000003,
+        ""daily_rate_30d"": 1.07,
+        ""daily_rate_90d"": 1.07
+      },
+      ""UAE"": {
+        ""qty_30d"": 960,
+        ""qty_90d"": 3560,
+        ""sales_30d"": 1434847.1999999997,
+        ""sales_90d"": 5352560.64,
+        ""daily_rate_30d"": 32.0,
+        ""daily_rate_90d"": 39.56
+      },
+      ""OMN"": {
+        ""qty_30d"": 40,
+        ""qty_90d"": 384,
+        ""sales_30d"": 60016.16000000002,
+        ""sales_90d"": 619404.96,
+        ""daily_rate_30d"": 1.33,
+        ""daily_rate_90d"": 4.27
+      },
+      ""QTR"": {
+        ""qty_30d"": 72,
+        ""qty_90d"": 280,
+        ""sales_30d"": 135520.0,
+        ""sales_90d"": 532840.0,
+        ""daily_rate_30d"": 2.4,
+        ""daily_rate_90d"": 3.11
+      }
+    }
+  }
+}",4278,24,28,36,20,108,108,56,52,47276.84,800,880,1100,660,3440,3440,184,3256,2960257.52,100,120,150,90,460,460,0,460,418218.2,60,70,90,50,270,270,0,270,245475.9,909.17,4278,4038,3671228.46,0,"OVERALL APPROACH: The overall strategy for forecasting this product involves a conservative approach due to the negative historical margin of -1009.93%. Given this margin, I decreased the forecast to minimize financial risk. The product's attributes align with the peak demand in December due to its luxury nature, which justifies a slight increase for that month. However, the post-holiday period in January suggests a decrease in demand. Global trends favor modern designs, which aligns with the product's features, slightly supporting the forecast. Stock availability was considered, especially in territories with zero stock, indicating potential out-of-stock situations. The high keyword safety suggests a conservative approach to avoid overestimating demand. KSA ANALYSIS: Historical performance in KSA shows low sales with 32 units in the last 30 days and 96 in the last 90 days. Current stock is 56 units, indicating some availability. Seasonal adjustments reflect a slight increase in November and December due to potential holiday demand, but a decrease in January. Trend adjustments are minimal due to low historical sales. UAE ANALYSIS: UAE has the highest sales with 960 units in the last 30 days and 3560 in the last 90 days. Current stock is 184 units, suggesting good availability. Seasonal adjustments include a significant increase in December due to holiday demand, but a decrease in January. Trend adjustments support a slight increase due to alignment with modern design preferences. OMN ANALYSIS: OMN had 40 units sold in the last 30 days and 384 in the last 90 days, but currently has zero stock, indicating an out-of-stock situation. Forecast reflects historical demand potential, with increases in November and December due to seasonal demand, but a decrease in January. QTR ANALYSIS: QTR had 72 units sold in the last 30 days and 280 in the last 90 days, with zero stock currently, indicating out-of-stock. Forecast reflects historical demand potential, with increases in November and December due to seasonal demand, but a decrease in January."
+084COVS180200,"{
+  ""item_code"": ""084COVS180200"",
+  ""description"": ""SUPER COMFORT POCKETED TURNABLE 24 CM 180X200"",
+  ""department"": ""Mattress"",
+  ""group_value"": ""Foam"",
+  ""sub_group"": ""Memory Foam"",
+  ""pcode"": ""C"",
+  ""hem"": ""High"",
+  ""lead_time_days"": 120,
+  ""territories"": {
+    ""UAE"": {
+      ""csrot"": ""UAE"",
+      ""department"": ""Mattress"",
+      ""description"": ""SUPER COMFORT POCKETED TURNABLE 24 CM 180X200"",
+      ""group_value"": ""Foam"",
+      ""hem"": ""Entry"",
+      ""hem_description"": ""Target price level of product (entry-level)"",
+      ""item_code"": ""084COVS180200"",
+      ""pcode"": ""C"",
+      ""pcode_description"": ""Continued Lines \u2013 will be continued for longer period - called CORE LINES"",
+      ""sub_group"": ""Memory Foam""
+    },
+    ""OMN"": {
+      ""csrot"": ""OMN"",
+      ""department"": ""Mattress"",
+      ""description"": ""SUPER COMFORT POCKETED TURNABLE 24 CM 180X200"",
+      ""group_value"": ""Foam"",
+      ""hem"": ""Entry"",
+      ""hem_description"": ""Target price level of product (entry-level)"",
+      ""item_code"": ""084COVS180200"",
+      ""pcode"": ""C"",
+      ""pcode_description"": ""Continued Lines \u2013 will be continued for longer period - called CORE LINES"",
+      ""sub_group"": ""Memory Foam""
+    },
+    ""QTR"": {
+      ""csrot"": ""QTR"",
+      ""department"": ""Mattress"",
+      ""description"": ""SUPER COMFORT POCKETED TURNABLE 24 CM 180X200"",
+      ""group_value"": ""Foam"",
+      ""hem"": ""Entry"",
+      ""hem_description"": ""Target price level of product (entry-level)"",
+      ""item_code"": ""084COVS180200"",
+      ""pcode"": ""C"",
+      ""pcode_description"": ""Continued Lines \u2013 will be continued for longer period - called CORE LINES"",
+      ""sub_group"": ""Memory Foam""
+    },
+    ""KSA"": {
+      ""csrot"": ""KSA"",
+      ""department"": ""Mattress"",
+      ""description"": ""SUPER COMFORT POCKETED TURNABLE 24 CM 180X200"",
+      ""group_value"": ""Foam"",
+      ""hem"": ""High"",
+      ""hem_description"": ""Target price level of product (high-end)"",
+      ""item_code"": ""084COVS180200"",
+      ""pcode"": ""C"",
+      ""pcode_description"": ""Continued Lines \u2013 will be continued for longer period - called CORE LINES"",
+      ""sub_group"": ""Memory Foam""
+    }
+  },
+  ""avg_cost"": 465.43,
+  ""avg_sales"": 675.06,
+  ""avg_margin_pct"": -145.1,
+  ""past_sales_data"": {
+    ""total_30d_qty"": 3000,
+    ""total_90d_qty"": 11672,
+    ""total_90d_sales"": 6548381.039999999,
+    ""by_territory"": {
+      ""KSA"": {
+        ""qty_30d"": 0,
+        ""qty_90d"": 8,
+        ""sales_30d"": 0.0,
+        ""sales_90d"": 716.48,
+        ""daily_rate_30d"": 0,
+        ""daily_rate_90d"": 0.09
+      },
+      ""UAE"": {
+        ""qty_30d"": 2704,
+        ""qty_90d"": 10392,
+        ""sales_30d"": 1491559.68,
+        ""sales_90d"": 5711005.4399999995,
+        ""daily_rate_30d"": 90.13,
+        ""daily_rate_90d"": 115.47
+      },
+      ""OMN"": {
+        ""qty_30d"": 200,
+        ""qty_90d"": 1120,
+        ""sales_30d"": 131066.40000000001,
+        ""sales_90d"": 745396.7199999999,
+        ""daily_rate_30d"": 6.67,
+        ""daily_rate_90d"": 12.44
+      },
+      ""QTR"": {
+        ""qty_30d"": 96,
+        ""qty_90d"": 152,
+        ""sales_30d"": 59064.0,
+        ""sales_90d"": 91262.40000000001,
+        ""daily_rate_30d"": 3.2,
+        ""daily_rate_90d"": 1.69
+      }
+    }
+  }
+}",12080,10,15,20,10,55,55,0,55,25598.65,2500,3000,3500,2000,11000,11000,224,10776,5015473.68,150,200,250,150,750,750,0,750,349072.5,50,75,100,50,275,275,0,275,127993.25,465.43,12080,11856,5518138.08,0,"OVERALL APPROACH: My general approach to forecasting this product involves analyzing historical sales data, considering stock availability, and adjusting for seasonal and trend influences. Given the negative historical margin of -145.10%, I decreased the forecast because this indicates financial losses, necessitating a conservative approach to minimize risk. Product-seasonal alignment suggests moderate to high demand in November and December due to pre-holiday and holiday seasons. Product-trend alignment indicates a slight increase in demand due to the preference for modern designs and functional storage solutions. Stock availability is a critical factor, especially in territories with zero stock, indicating potential unmet demand. Keyword safety being HIGH suggests a conservative approach to avoid over-forecasting. KSA ANALYSIS: Historical performance shows minimal sales due to likely stockouts. Current stock is zero, indicating out-of-stock. Seasonal adjustments are minimal due to low historical sales. Trend adjustments are minimal due to low historical demand. Monthly forecast rationale: Month 1: October - Minimal demand due to stockout. Month 2: November - Slight increase due to pre-holiday demand. Month 3: December - Peak demand due to holidays. Month 4: January - Reduced demand post-holidays. Country summary: Total 4-month forecast of 55 units, driven by potential unmet demand if stock is replenished. UAE ANALYSIS: Historical performance is strong with high sales. Current stock is low, indicating potential stockout risk. Seasonal adjustments show increased demand in November and December. Trend adjustments support increased demand due to alignment with modern design trends. Monthly forecast rationale: Month 1: October - High demand continues. Month 2: November - Increased demand due to pre-holiday season. Month 3: December - Peak demand during holidays. Month 4: January - Decreased demand post-holidays. Country summary: Total 4-month forecast of 11000 units, driven by strong historical performance and seasonal demand. OMN ANALYSIS: Historical performance shows moderate sales. Current stock is zero, indicating out-of-stock. Seasonal adjustments show increased demand in November and December. Trend adjustments are minimal due to moderate historical demand. Monthly forecast rationale: Month 1: October - Moderate demand due to stockout. Month 2: November - Increased demand due to pre-holiday season. Month 3: December - Peak demand during holidays. Month 4: January - Reduced demand post-holidays. Country summary: Total 4-month forecast of 750 units, driven by potential unmet demand if stock is replenished. QTR ANALYSIS: Historical performance shows low sales. Current stock is zero, indicating out-of-stock. Seasonal adjustments show increased demand in November and December. Trend adjustments are minimal due to low historical demand. Monthly forecast rationale: Month 1: October - Low demand due to stockout. Month 2: November - Slight increase due to pre-holiday demand. Month 3: December - Increased demand during holidays. Month 4: January - Reduced demand post-holidays. Country summary: Total 4-month forecast of 275 units, driven by potential unmet demand if stock is replenished."
+031JSN2000116,"{
+  ""item_code"": ""031JSN2000116"",
+  ""description"": ""PIANCA CORNER SOFA - GREY"",
+  ""department"": ""Sofa & Seating"",
+  ""group_value"": ""Sofa"",
+  ""sub_group"": ""Modular Sofa"",
+  ""pcode"": ""C"",
+  ""hem"": ""High"",
+  ""lead_time_days"": 120,
+  ""territories"": {
+    ""UAE"": {
+      ""csrot"": ""UAE"",
+      ""department"": ""Sofa & Seating"",
+      ""description"": ""PIANCA CORNER SOFA - GREY"",
+      ""group_value"": ""Sofa"",
+      ""hem"": ""Mid"",
+      ""hem_description"": ""Target price level of product (mid-level)"",
+      ""item_code"": ""031JSN2000116"",
+      ""pcode"": ""C"",
+      ""pcode_description"": ""Continued Lines \u2013 will be continued for longer period - called CORE LINES"",
+      ""sub_group"": ""Modular Sofa""
+    },
+    ""OMN"": {
+      ""csrot"": ""OMN"",
+      ""department"": ""Sofa & Seating"",
+      ""description"": ""PIANCA CORNER SOFA - GREY"",
+      ""group_value"": ""Sofa"",
+      ""hem"": ""Mid"",
+      ""hem_description"": ""Target price level of product (mid-level)"",
+      ""item_code"": ""031JSN2000116"",
+      ""pcode"": ""C"",
+      ""pcode_description"": ""Continued Lines \u2013 will be continued for longer period - called CORE LINES"",
+      ""sub_group"": ""Modular Sofa""
+    },
+    ""QTR"": {
+      ""csrot"": ""QTR"",
+      ""department"": ""Sofa & Seating"",
+      ""description"": ""PIANCA CORNER SOFA - GREY"",
+      ""group_value"": ""Sofa"",
+      ""hem"": ""High"",
+      ""hem_description"": ""Target price level of product (high-end)"",
+      ""item_code"": ""031JSN2000116"",
+      ""pcode"": ""C"",
+      ""pcode_description"": ""Continued Lines \u2013 will be continued for longer period - called CORE LINES"",
+      ""sub_group"": ""Modular Sofa""
+    },
+    ""KSA"": {
+      ""csrot"": ""KSA"",
+      ""department"": ""Sofa & Seating"",
+      ""description"": ""PIANCA CORNER SOFA - GREY"",
+      ""group_value"": ""Sofa"",
+      ""hem"": ""Mid"",
+      ""hem_description"": ""Target price level of product (mid-level)"",
+      ""item_code"": ""031JSN2000116"",
+      ""pcode"": ""C"",
+      ""pcode_description"": ""Continued Lines \u2013 will be continued for longer period - called CORE LINES"",
+      ""sub_group"": ""Modular Sofa""
+    }
+  },
+  ""avg_cost"": 1312.04,
+  ""avg_sales"": 2757.59,
+  ""avg_margin_pct"": -871.54,
+  ""past_sales_data"": {
+    ""total_30d_qty"": 1616,
+    ""total_90d_qty"": 5496,
+    ""total_90d_sales"": 6534292.960000001,
+    ""by_territory"": {
+      ""KSA"": {
+        ""qty_30d"": 144,
+        ""qty_90d"": 528,
+        ""sales_30d"": 216626.15999999997,
+        ""sales_90d"": 794296.0,
+        ""daily_rate_30d"": 4.8,
+        ""daily_rate_90d"": 5.87
+      },
+      ""UAE"": {
+        ""qty_30d"": 1096,
+        ""qty_90d"": 3552,
+        ""sales_30d"": 1230053.92,
+        ""sales_90d"": 3945276.9600000004,
+        ""daily_rate_30d"": 36.53,
+        ""daily_rate_90d"": 39.47
+      },
+      ""OMN"": {
+        ""qty_30d"": 216,
+        ""qty_90d"": 768,
+        ""sales_30d"": 245059.43999999997,
+        ""sales_90d"": 871320.0,
+        ""daily_rate_30d"": 7.2,
+        ""daily_rate_90d"": 8.53
+      },
+      ""QTR"": {
+        ""qty_30d"": 160,
+        ""qty_90d"": 648,
+        ""sales_30d"": 228000.0,
+        ""sales_90d"": 923400.0,
+        ""daily_rate_30d"": 5.33,
+        ""daily_rate_90d"": 7.2
+      }
+    }
+  }
+}",7180,120,140,160,100,520,80,480,0,0.0,1100,1300,1500,900,4800,1760,2960,0,0.0,240,280,320,200,1040,1040,0,1040,1364521.6,180,220,260,160,820,820,0,820,1075872.8,1312.04,3700,1860,2440394.4,0,"OVERALL APPROACH: 1. Overall forecasting strategy: The strategy was to start from the historical baseline and adjust based on seasonal and trend intelligence, while being extremely conservative due to the negative margin. 2. Historical margin analysis (REQUIRED): Given the historical margin of -871.54%, I decreased the forecast because the product is not profitable, requiring a very cautious approach. 3. Product-seasonal alignment: The grey color aligns well with seasonal preferences, especially in November and December, which are high-demand months. 4. Product-trend alignment: The product aligns with trends for neutral colors and modern designs, justifying slight increases in forecast during peak months. 5. Stock availability considerations: Stock levels are considered, especially for territories with zero stock, to reflect true demand potential. 6. Keyword safety impact: With a HIGH keyword safety indicator, I opted for a conservative forecast to mitigate risk. KSA ANALYSIS: 1. Historical performance: 30d sales were 144 units, 90d sales were 528 units. 2. Stock situation: Current stock is 480 units, indicating availability. 3. Seasonal adjustments: Moderate demand expected in October, increasing in November and December. 4. Trend adjustments: Neutral colors and modern design trends support slight increases. 5. Monthly forecast rationale: - Month 1: October - Moderate demand, forecast 120 units. - Month 2: November - Pre-holiday increase, forecast 140 units. - Month 3: December - Peak demand, forecast 160 units. - Month 4: January - Post-holiday decline, forecast 100 units. 6. Country summary: Total 4-month forecast is 520 units, driven by seasonal peaks and stock availability. UAE ANALYSIS: 1. Historical performance: 30d sales were 1096 units, 90d sales were 3552 units. 2. Stock situation: Current stock is 2960 units, ample availability. 3. Seasonal adjustments: High demand expected in November and December. 4. Trend adjustments: Strong alignment with trends supports higher forecasts. 5. Monthly forecast rationale: - Month 1: October - Steady demand, forecast 1100 units. - Month 2: November - Pre-holiday surge, forecast 1300 units. - Month 3: December - Peak demand, forecast 1500 units. - Month 4: January - Post-holiday decline, forecast 900 units. 6. Country summary: Total 4-month forecast is 4800 units, driven by strong demand and stock levels. OMN ANALYSIS: 1. Historical performance: 30d sales were 216 units, 90d sales were 768 units. 2. Stock situation: Current stock is 0 units, indicating out-of-stock. 3. Seasonal adjustments: Demand expected to rise in November and December. 4. Trend adjustments: Product aligns with trends, supporting demand. 5. Monthly forecast rationale: - Month 1: October - Reflecting past demand, forecast 240 units. - Month 2: November - Increased demand, forecast 280 units. - Month 3: December - Peak demand, forecast 320 units. - Month 4: January - Post-holiday decline, forecast 200 units. 6. Country summary: Total 4-month forecast is 1040 units, reflecting demand potential despite stock issues. QTR ANALYSIS: 1. Historical performance: 30d sales were 160 units, 90d sales were 648 units. 2. Stock situation: Current stock is 0 units, indicating out-of-stock. 3. Seasonal adjustments: Demand expected to peak in December. 4. Trend adjustments: Product trends support demand increases. 5. Monthly forecast rationale: - Month 1: October - Reflecting past demand, forecast 180 units. - Month 2: November - Increased demand, forecast 220 units. - Month 3: December - Peak demand, forecast 260 units. - Month 4: January - Post-holiday decline, forecast 160 units. 6. Country summary: Total 4-month forecast is 820 units, reflecting potential demand despite stock issues."
+085COVY180200,"{
+  ""item_code"": ""085COVY180200"",
+  ""description"": ""LUXE WORRY FREE POCKETED W/ OPEN CELL SOFT FOAM 30 CM 180X200 ~ WHITE"",
+  ""department"": ""Mattress"",
+  ""group_value"": ""Pocketed Spring"",
+  ""sub_group"": ""PU Foam"",
+  ""pcode"": ""C"",
+  ""hem"": ""Mid"",
+  ""lead_time_days"": 120,
+  ""territories"": {
+    ""UAE"": {
+      ""csrot"": ""UAE"",
+      ""department"": ""Mattress"",
+      ""description"": ""LUXE WORRY FREE POCKETED W/ OPEN CELL SOFT FOAM 30 CM 180X200 ~ WHITE"",
+      ""group_value"": ""Pocketed Spring"",
+      ""hem"": ""High"",
+      ""hem_description"": ""Target price level of product (high-end)"",
+      ""item_code"": ""085COVY180200"",
+      ""pcode"": ""C"",
+      ""pcode_description"": ""Continued Lines \u2013 will be continued for longer period - called CORE LINES"",
+      ""sub_group"": ""PU Foam""
+    },
+    ""OMN"": {
+      ""csrot"": ""OMN"",
+      ""department"": ""Mattress"",
+      ""description"": ""LUXE WORRY FREE POCKETED W/ OPEN CELL SOFT FOAM 30 CM 180X200 ~ WHITE"",
+      ""group_value"": ""Pocketed Spring"",
+      ""hem"": ""High"",
+      ""hem_description"": ""Target price level of product (high-end)"",
+      ""item_code"": ""085COVY180200"",
+      ""pcode"": ""C"",
+      ""pcode_description"": ""Continued Lines \u2013 will be continued for longer period - called CORE LINES"",
+      ""sub_group"": ""PU Foam""
+    },
+    ""QTR"": {
+      ""csrot"": ""QTR"",
+      ""department"": ""Mattress"",
+      ""description"": ""LUXE WORRY FREE POCKETED W/ OPEN CELL SOFT FOAM 30 CM 180X200 ~ WHITE"",
+      ""group_value"": ""Pocketed Spring"",
+      ""hem"": ""Mid"",
+      ""hem_description"": ""Target price level of product (mid-level)"",
+      ""item_code"": ""085COVY180200"",
+      ""pcode"": ""C"",
+      ""pcode_description"": ""Continued Lines \u2013 will be continued for longer period - called CORE LINES"",
+      ""sub_group"": ""PU Foam""
+    },
+    ""KSA"": {
+      ""csrot"": ""KSA"",
+      ""department"": ""Mattress"",
+      ""description"": ""LUXE WORRY FREE POCKETED W/ OPEN CELL SOFT FOAM 30 CM 180X200 ~ WHITE"",
+      ""group_value"": ""Pocketed Spring"",
+      ""hem"": ""High"",
+      ""hem_description"": ""Target price level of product (high-end)"",
+      ""item_code"": ""085COVY180200"",
+      ""pcode"": ""C"",
+      ""pcode_description"": ""Continued Lines \u2013 will be continued for longer period - called CORE LINES"",
+      ""sub_group"": ""PU Foam""
+    }
+  },
+  ""avg_cost"": 586.48,
+  ""avg_sales"": 1190.79,
+  ""avg_margin_pct"": -583.78,
+  ""past_sales_data"": {
+    ""total_30d_qty"": 1608,
+    ""total_90d_qty"": 6680,
+    ""total_90d_sales"": 6475585.279999999,
+    ""by_territory"": {
+      ""KSA"": {
+        ""qty_30d"": 112,
+        ""qty_90d"": 232,
+        ""sales_30d"": 117826.48,
+        ""sales_90d"": 242974.64000000007,
+        ""daily_rate_30d"": 3.73,
+        ""daily_rate_90d"": 2.58
+      },
+      ""UAE"": {
+        ""qty_30d"": 944,
+        ""qty_90d"": 4288,
+        ""sales_30d"": 866136.3200000001,
+        ""sales_90d"": 3971586.3999999994,
+        ""daily_rate_30d"": 31.47,
+        ""daily_rate_90d"": 47.64
+      },
+      ""OMN"": {
+        ""qty_30d"": 296,
+        ""qty_90d"": 1392,
+        ""sales_30d"": 305471.2,
+        ""sales_90d"": 1445646.24,
+        ""daily_rate_30d"": 9.87,
+        ""daily_rate_90d"": 15.47
+      },
+      ""QTR"": {
+        ""qty_30d"": 256,
+        ""qty_90d"": 768,
+        ""sales_30d"": 263456.24,
+        ""sales_90d"": 815378.0,
+        ""daily_rate_30d"": 8.53,
+        ""daily_rate_90d"": 8.53
+      }
+    }
+  }
+}",7480,90,100,110,80,380,380,120,260,152484.8,1000,1200,1300,900,4400,4400,344,4056,2378762.88,350,400,450,300,1500,1500,0,1500,879720.0,280,320,360,240,1200,1200,0,1200,703776.0,586.48,7480,7016,4114743.68,0,"OVERALL APPROACH: The forecasting strategy was to start from the historical baseline and adjust based on seasonal and trend intelligence, while considering stock availability and margin constraints. Given the historical margin of -583.78%, I decreased the forecast because the negative margin indicates a need for extreme conservatism to avoid overstocking and financial losses. Product-seasonal alignment was strong due to the white color and luxury attributes aligning with high-demand months like November and December. Product-trend alignment was moderate, with some alignment to modern design preferences. Stock availability was a critical factor, especially for OMN and QTR, where zero stock indicated potential unmet demand. Keyword safety being HIGH led to a more conservative approach to avoid overestimating demand. KSA ANALYSIS: Historical performance showed lower sales with 112 units in 30 days and 232 in 90 days. Current stock is 120 units, suggesting moderate availability. Seasonal adjustments were moderate, with slight increases for November and December due to holiday demand. Trend adjustments were minimal. Monthly forecast rationale: Month 1: October - Moderate demand, aligned with historical sales. Month 2: November - Increased for pre-holiday demand. Month 3: December - Further increase for peak holiday demand. Month 4: January - Decreased for post-holiday slowdown. Country summary: Total 4-month forecast is 380 units, driven by moderate historical sales and seasonal demand. UAE ANALYSIS: Historical performance was strong with 944 units in 30 days and 4288 in 90 days. Current stock is 344 units, indicating good availability. Seasonal adjustments were significant, with increases for November and December. Trend adjustments were moderate, reflecting alignment with modern preferences. Monthly forecast rationale: Month 1: October - Strong demand, aligned with historical sales. Month 2: November - Increased for high pre-holiday demand. Month 3: December - Further increase for peak holiday demand. Month 4: January - Decreased for post-holiday slowdown. Country summary: Total 4-month forecast is 4400 units, driven by strong historical sales and seasonal peaks. OMN ANALYSIS: Historical performance showed moderate sales with 296 units in 30 days and 1392 in 90 days. Current stock is zero, indicating an out-of-stock situation. Seasonal adjustments were moderate, with increases for November and December. Trend adjustments were minimal. Monthly forecast rationale: Month 1: October - Increased to reflect unmet demand. Month 2: November - Further increase for pre-holiday demand. Month 3: December - Peak demand adjustment. Month 4: January - Decreased for post-holiday slowdown. Country summary: Total 4-month forecast is 1500 units, driven by historical demand and stock constraints. QTR ANALYSIS: Historical performance showed moderate sales with 256 units in 30 days and 768 in 90 days. Current stock is zero, indicating an out-of-stock situation. Seasonal adjustments were moderate, with increases for November and December. Trend adjustments were minimal. Monthly forecast rationale: Month 1: October - Increased to reflect unmet demand. Month 2: November - Further increase for pre-holiday demand. Month 3: December - Peak demand adjustment. Month 4: January - Decreased for post-holiday slowdown. Country summary: Total 4-month forecast is 1200 units, driven by historical demand and stock constraints."
+085COVP180200,"{
+  ""item_code"": ""085COVP180200"",
+  ""description"": ""LUXE WORRY FREE POCKETED W/ HIGH RESILENT VISCO FOAM 32 CM 180X200"",
+  ""department"": ""Mattress"",
+  ""group_value"": ""Pocketed Spring"",
+  ""sub_group"": ""Gel"",
+  ""pcode"": ""C"",
+  ""hem"": ""Mid"",
+  ""lead_time_days"": 120,
+  ""territories"": {
+    ""OMN"": {
+      ""csrot"": ""OMN"",
+      ""department"": ""Mattress"",
+      ""description"": ""LUXE WORRY FREE POCKETED W/ HIGH RESILENT VISCO FOAM 32 CM 180X200"",
+      ""group_value"": ""Pocketed Spring"",
+      ""hem"": ""High"",
+      ""hem_description"": ""Target price level of product (high-end)"",
+      ""item_code"": ""085COVP180200"",
+      ""pcode"": ""C"",
+      ""pcode_description"": ""Continued Lines \u2013 will be continued for longer period - called CORE LINES"",
+      ""sub_group"": ""Gel""
+    },
+    ""UAE"": {
+      ""csrot"": ""UAE"",
+      ""department"": ""Mattress"",
+      ""description"": ""LUXE WORRY FREE POCKETED W/ HIGH RESILENT VISCO FOAM 32 CM 180X200"",
+      ""group_value"": ""Pocketed Spring"",
+      ""hem"": ""Mid"",
+      ""hem_description"": ""Target price level of product (mid-level)"",
+      ""item_code"": ""085COVP180200"",
+      ""pcode"": ""C"",
+      ""pcode_description"": ""Continued Lines \u2013 will be continued for longer period - called CORE LINES"",
+      ""sub_group"": ""Gel""
+    },
+    ""KSA"": {
+      ""csrot"": ""KSA"",
+      ""department"": ""Mattress"",
+      ""description"": ""LUXE WORRY FREE POCKETED W/ HIGH RESILENT VISCO FOAM 32 CM 180X200"",
+      ""group_value"": ""Pocketed Spring"",
+      ""hem"": ""Mid"",
+      ""hem_description"": ""Target price level of product (mid-level)"",
+      ""item_code"": ""085COVP180200"",
+      ""pcode"": ""C"",
+      ""pcode_description"": ""Continued Lines \u2013 will be continued for longer period - called CORE LINES"",
+      ""sub_group"": ""Gel""
+    },
+    ""QTR"": {
+      ""csrot"": ""QTR"",
+      ""department"": ""Mattress"",
+      ""description"": ""LUXE WORRY FREE POCKETED W/ HIGH RESILENT VISCO FOAM 32 CM 180X200"",
+      ""group_value"": ""Pocketed Spring"",
+      ""hem"": ""Mid"",
+      ""hem_description"": ""Target price level of product (mid-level)"",
+      ""item_code"": ""085COVP180200"",
+      ""pcode"": ""C"",
+      ""pcode_description"": ""Continued Lines \u2013 will be continued for longer period - called CORE LINES"",
+      ""sub_group"": ""Gel""
+    }
+  },
+  ""avg_cost"": 927.72,
+  ""avg_sales"": 2052.64,
+  ""avg_margin_pct"": -30337.55,
+  ""past_sales_data"": {
+    ""total_30d_qty"": 896,
+    ""total_90d_qty"": 3576,
+    ""total_90d_sales"": 5857329.039999999,
+    ""by_territory"": {
+      ""KSA"": {
+        ""qty_30d"": 24,
+        ""qty_90d"": 168,
+        ""sales_30d"": 42710.24,
+        ""sales_90d"": 311056.56,
+        ""daily_rate_30d"": 0.8,
+        ""daily_rate_90d"": 1.87
+      },
+      ""UAE"": {
+        ""qty_30d"": 584,
+        ""qty_90d"": 2520,
+        ""sales_30d"": 934300.3200000001,
+        ""sales_90d"": 3980301.759999999,
+        ""daily_rate_30d"": 19.47,
+        ""daily_rate_90d"": 28.0
+      },
+      ""OMN"": {
+        ""qty_30d"": 72,
+        ""qty_90d"": 312,
+        ""sales_30d"": 117628.56000000003,
+        ""sales_90d"": 509370.71999999986,
+        ""daily_rate_30d"": 2.4,
+        ""daily_rate_90d"": 3.47
+      },
+      ""QTR"": {
+        ""qty_30d"": 216,
+        ""qty_90d"": 576,
+        ""sales_30d"": 396640.0,
+        ""sales_90d"": 1056600.0,
+        ""daily_rate_30d"": 7.2,
+        ""daily_rate_90d"": 6.4
+      }
+    }
+  }
+}",4190,30,35,40,25,130,130,64,66,61229.52,600,720,800,480,2600,2600,360,2240,2078092.8,80,100,120,70,370,370,0,370,343256.4,240,300,350,200,1090,1090,0,1090,1011214.8,927.72,4190,3766,3493793.52,0,"OVERALL APPROACH: My overall forecasting strategy was to start from the historical baseline data and adjust for seasonal and trend influences while considering stock availability and margin constraints. Given the historical margin of -30337.55%, I decreased the forecast because the negative margin indicates a need for extreme conservatism to avoid overstocking and financial losses. Product-seasonal alignment was considered, noting that the product's attributes align with the seasonal preference for white and cozy styles, especially in November and December. Product-trend alignment was also considered, as the product's modern design aligns with current market trends, slightly increasing demand expectations. Stock availability was critically assessed, especially for territories with zero stock, indicating potential demand not reflected in recent sales. Keyword safety being HIGH led to a slightly more conservative approach. KSA ANALYSIS: Historical performance shows lower sales with 24 units in the last 30 days and 168 in the last 90 days. Current stock is 64 units, indicating some availability. Seasonal adjustments reflect moderate demand in October, increasing in November and December, then dropping in January. Trend adjustments are minimal due to low historical sales. Monthly forecast rationale: Month 1: October - Moderate demand expected, Month 2: November - Pre-holiday increase expected, Month 3: December - Peak demand expected, Month 4: January - Post-holiday decline expected. Country summary: Total 4-month forecast is 130 units, driven by seasonal peaks and stock availability. UAE ANALYSIS: Historical performance is strong with 584 units in the last 30 days and 2520 in the last 90 days. Current stock is 360 units, supporting continued demand. Seasonal adjustments reflect high demand in November and December. Trend adjustments are positive due to alignment with modern design trends. Monthly forecast rationale: Month 1: October - Strong demand expected, Month 2: November - High demand due to pre-holiday season, Month 3: December - Peak holiday demand, Month 4: January - Decline post-holiday. Country summary: Total 4-month forecast is 2600 units, driven by strong historical sales and seasonal peaks. OMN ANALYSIS: Historical performance shows moderate sales with 72 units in the last 30 days and 312 in the last 90 days. Current stock is zero, indicating potential unmet demand. Seasonal adjustments reflect moderate increases in November and December. Trend adjustments are minimal. Monthly forecast rationale: Month 1: October - Moderate demand expected, Month 2: November - Increase due to pre-holiday season, Month 3: December - Peak holiday demand, Month 4: January - Decline post-holiday. Country summary: Total 4-month forecast is 370 units, driven by historical demand and seasonal peaks. QTR ANALYSIS: Historical performance shows strong sales with 216 units in the last 30 days and 576 in the last 90 days. Current stock is zero, indicating potential unmet demand. Seasonal adjustments reflect high demand in November and December. Trend adjustments are positive. Monthly forecast rationale: Month 1: October - Strong demand expected, Month 2: November - High demand due to pre-holiday season, Month 3: December - Peak holiday demand, Month 4: January - Decline post-holiday. Country summary: Total 4-month forecast is 1090 units, driven by historical demand and seasonal peaks."
+084COVS160200,"{
+  ""item_code"": ""084COVS160200"",
+  ""description"": ""SUPER COMFORT POCKETED TURNABLE 24 CM 160X200"",
+  ""department"": ""Mattress"",
+  ""group_value"": ""Foam"",
+  ""sub_group"": ""Memory Foam"",
+  ""pcode"": ""C"",
+  ""hem"": ""High"",
+  ""lead_time_days"": 120,
+  ""territories"": {
+    ""OMN"": {
+      ""csrot"": ""OMN"",
+      ""department"": ""Mattress"",
+      ""description"": ""SUPER COMFORT POCKETED TURNABLE 24 CM 160X200"",
+      ""group_value"": ""Foam"",
+      ""hem"": ""Entry"",
+      ""hem_description"": ""Target price level of product (entry-level)"",
+      ""item_code"": ""084COVS160200"",
+      ""pcode"": ""C"",
+      ""pcode_description"": ""Continued Lines \u2013 will be continued for longer period - called CORE LINES"",
+      ""sub_group"": ""Memory Foam""
+    },
+    ""UAE"": {
+      ""csrot"": ""UAE"",
+      ""department"": ""Mattress"",
+      ""description"": ""SUPER COMFORT POCKETED TURNABLE 24 CM 160X200"",
+      ""group_value"": ""Foam"",
+      ""hem"": ""Entry"",
+      ""hem_description"": ""Target price level of product (entry-level)"",
+      ""item_code"": ""084COVS160200"",
+      ""pcode"": ""C"",
+      ""pcode_description"": ""Continued Lines \u2013 will be continued for longer period - called CORE LINES"",
+      ""sub_group"": ""Memory Foam""
+    },
+    ""QTR"": {
+      ""csrot"": ""QTR"",
+      ""department"": ""Mattress"",
+      ""description"": ""SUPER COMFORT POCKETED TURNABLE 24 CM 160X200"",
+      ""group_value"": ""Foam"",
+      ""hem"": ""Entry"",
+      ""hem_description"": ""Target price level of product (entry-level)"",
+      ""item_code"": ""084COVS160200"",
+      ""pcode"": ""C"",
+      ""pcode_description"": ""Continued Lines \u2013 will be continued for longer period - called CORE LINES"",
+      ""sub_group"": ""Memory Foam""
+    },
+    ""KSA"": {
+      ""csrot"": ""KSA"",
+      ""department"": ""Mattress"",
+      ""description"": ""SUPER COMFORT POCKETED TURNABLE 24 CM 160X200"",
+      ""group_value"": ""Foam"",
+      ""hem"": ""High"",
+      ""hem_description"": ""Target price level of product (high-end)"",
+      ""item_code"": ""084COVS160200"",
+      ""pcode"": ""C"",
+      ""pcode_description"": ""Continued Lines \u2013 will be continued for longer period - called CORE LINES"",
+      ""sub_group"": ""Memory Foam""
+    }
+  },
+  ""avg_cost"": 422.93,
+  ""avg_sales"": 653.65,
+  ""avg_margin_pct"": -318.5,
+  ""past_sales_data"": {
+    ""total_30d_qty"": 2752,
+    ""total_90d_qty"": 9200,
+    ""total_90d_sales"": 4972175.760000001,
+    ""by_territory"": {
+      ""KSA"": {
+        ""qty_30d"": 0,
+        ""qty_90d"": 8,
+        ""sales_30d"": 0.0,
+        ""sales_90d"": 4016.48,
+        ""daily_rate_30d"": 0,
+        ""daily_rate_90d"": 0.09
+      },
+      ""UAE"": {
+        ""qty_30d"": 2592,
+        ""qty_90d"": 8576,
+        ""sales_30d"": 1384265.36,
+        ""sales_90d"": 4579754.240000001,
+        ""daily_rate_30d"": 86.4,
+        ""daily_rate_90d"": 95.29
+      },
+      ""OMN"": {
+        ""qty_30d"": 112,
+        ""qty_90d"": 512,
+        ""sales_30d"": 73188.64,
+        ""sales_90d"": 331398.32,
+        ""daily_rate_30d"": 3.73,
+        ""daily_rate_90d"": 5.69
+      },
+      ""QTR"": {
+        ""qty_30d"": 48,
+        ""qty_90d"": 104,
+        ""sales_30d"": 26363.519999999997,
+        ""sales_90d"": 57006.71999999999,
+        ""daily_rate_30d"": 1.6,
+        ""daily_rate_90d"": 1.16
+      }
+    }
+  }
+}",11020,0,0,0,0,0,0,0,0,0.0,2400,2800,3200,2000,10400,10400,64,10336,4371404.48,100,120,140,80,440,440,0,440,186089.2,40,50,60,30,180,180,0,180,76127.4,422.93,11020,10956,4633621.08,0,"OVERALL APPROACH: The overall strategy was to start from the historical baseline and adjust for seasonal and trend influences, while being extremely conservative due to the negative margin. Given the historical margin of -318.50%, I decreased the forecast because the product is not profitable, and caution is necessary. Product-seasonal alignment suggests moderate demand in October, high in November and December, and lower in January. The product's modern design and functional features align well with current trends, supporting moderate demand. Stock availability was a critical factor, especially for KSA, OMN, and QTR, where zero stock indicates potential demand but necessitates conservative forecasting. Keyword safety being HIGH also led to a more cautious approach. KSA ANALYSIS: Historical performance shows negligible sales due to stockouts. With zero current stock, no demand is forecasted. Seasonal and trend adjustments are irrelevant due to stock constraints. UAE ANALYSIS: Strong historical sales with current stock available. Seasonal demand peaks in November and December, aligning with holiday trends. Trend alignment supports moderate increases. Monthly forecasts reflect these patterns, with a conservative approach due to negative margins. OMN ANALYSIS: Historical sales were low, likely due to stockouts. Forecasts are conservative, reflecting potential demand if stock is replenished. Seasonal and trend adjustments are minimal due to low historical sales. QTR ANALYSIS: Similar to OMN, historical sales were low. Forecasts are conservative, reflecting potential demand if stock is replenished. Seasonal and trend adjustments are minimal due to low historical sales."
+031JSN2000115,"{
+  ""item_code"": ""031JSN2000115"",
+  ""description"": ""PIANCA ARMLESS SINGLE SEATER SOFA"",
+  ""department"": ""Sofa & Seating"",
+  ""group_value"": ""Sofa"",
+  ""sub_group"": ""Modular Sofa"",
+  ""pcode"": ""C"",
+  ""hem"": ""High"",
+  ""lead_time_days"": 120,
+  ""territories"": {
+    ""OMN"": {
+      ""csrot"": ""OMN"",
+      ""department"": ""Sofa & Seating"",
+      ""description"": ""PIANCA ARMLESS SINGLE SEATER SOFA"",
+      ""group_value"": ""Sofa"",
+      ""hem"": ""Mid"",
+      ""hem_description"": ""Target price level of product (mid-level)"",
+      ""item_code"": ""031JSN2000115"",
+      ""pcode"": ""C"",
+      ""pcode_description"": ""Continued Lines \u2013 will be continued for longer period - called CORE LINES"",
+      ""sub_group"": ""Modular Sofa""
+    },
+    ""UAE"": {
+      ""csrot"": ""UAE"",
+      ""department"": ""Sofa & Seating"",
+      ""description"": ""PIANCA ARMLESS SINGLE SEATER SOFA"",
+      ""group_value"": ""Sofa"",
+      ""hem"": ""High"",
+      ""hem_description"": ""Target price level of product (high-end)"",
+      ""item_code"": ""031JSN2000115"",
+      ""pcode"": ""C"",
+      ""pcode_description"": ""Continued Lines \u2013 will be continued for longer period - called CORE LINES"",
+      ""sub_group"": ""Modular Sofa""
+    },
+    ""KSA"": {
+      ""csrot"": ""KSA"",
+      ""department"": ""Sofa & Seating"",
+      ""description"": ""PIANCA ARMLESS SINGLE SEATER SOFA"",
+      ""group_value"": ""Sofa"",
+      ""hem"": ""Mid"",
+      ""hem_description"": ""Target price level of product (mid-level)"",
+      ""item_code"": ""031JSN2000115"",
+      ""pcode"": ""C"",
+      ""pcode_description"": ""Continued Lines \u2013 will be continued for longer period - called CORE LINES"",
+      ""sub_group"": ""Modular Sofa""
+    },
+    ""QTR"": {
+      ""csrot"": ""QTR"",
+      ""department"": ""Sofa & Seating"",
+      ""description"": ""PIANCA ARMLESS SINGLE SEATER SOFA"",
+      ""group_value"": ""Sofa"",
+      ""hem"": ""High"",
+      ""hem_description"": ""Target price level of product (high-end)"",
+      ""item_code"": ""031JSN2000115"",
+      ""pcode"": ""C"",
+      ""pcode_description"": ""Continued Lines \u2013 will be continued for longer period - called CORE LINES"",
+      ""sub_group"": ""Modular Sofa""
+    }
+  },
+  ""avg_cost"": 1001.63,
+  ""avg_sales"": 2203.87,
+  ""avg_margin_pct"": -826.61,
+  ""past_sales_data"": {
+    ""total_30d_qty"": 1096,
+    ""total_90d_qty"": 3968,
+    ""total_90d_sales"": 4415602.16,
+    ""by_territory"": {
+      ""KSA"": {
+        ""qty_30d"": 88,
+        ""qty_90d"": 352,
+        ""sales_30d"": 118608.64,
+        ""sales_90d"": 478608.71999999986,
+        ""daily_rate_30d"": 2.93,
+        ""daily_rate_90d"": 3.91
+      },
+      ""UAE"": {
+        ""qty_30d"": 744,
+        ""qty_90d"": 2480,
+        ""sales_30d"": 795147.2000000001,
+        ""sales_90d"": 2607538.56,
+        ""daily_rate_30d"": 24.8,
+        ""daily_rate_90d"": 27.56
+      },
+      ""OMN"": {
+        ""qty_30d"": 136,
+        ""qty_90d"": 640,
+        ""sales_30d"": 148125.67999999996,
+        ""sales_90d"": 697054.88,
+        ""daily_rate_30d"": 4.53,
+        ""daily_rate_90d"": 7.11
+      },
+      ""QTR"": {
+        ""qty_30d"": 128,
+        ""qty_90d"": 496,
+        ""sales_30d"": 163200.0,
+        ""sales_90d"": 632400.0,
+        ""daily_rate_30d"": 4.27,
+        ""daily_rate_90d"": 5.51
+      }
+    }
+  }
+}",5120,90,110,130,80,410,80,592,0,0.0,750,900,1100,700,3450,1760,3608,0,0.0,150,180,200,120,650,650,0,650,651059.5,140,170,190,110,610,610,0,610,610994.3,1001.63,3100,1260,1262053.8,0,"OVERALL APPROACH: My overall forecasting strategy was to start with the historical baseline and adjust for seasonal and trend influences, while being extremely conservative due to the negative margin. Given the historical margin of -826.61%, I decreased the forecast because the product is not profitable, and I aimed to minimize risk. Product-seasonal alignment showed moderate demand in October, high in November and December, and lower in January. Product-trend alignment indicated a slight increase due to modern design and neutral colors. Stock availability was considered, especially for OMN and QTR, where historical demand was used to forecast due to zero stock. Keyword safety being HIGH led to a conservative approach. KSA ANALYSIS: Historical performance showed 30d sales at 88 and 90d at 352. Current stock is 592, indicating no out-of-stock issues. Seasonal adjustments increased demand in November and December due to high seasonal demand. Trend adjustments were minimal. Monthly forecast rationale: Month 1: October - Moderate demand expected, Month 2: November - Increased demand for pre-holiday, Month 3: December - Peak holiday demand, Month 4: January - Post-holiday drop. Country summary: Total 4-month forecast is 410, driven by seasonal peaks. UAE ANALYSIS: Historical performance showed 30d sales at 744 and 90d at 2480. Current stock is 3608, no out-of-stock issues. Seasonal adjustments significantly increased demand in November and December. Trend adjustments were minimal. Monthly forecast rationale: Month 1: October - Strong baseline demand, Month 2: November - High pre-holiday demand, Month 3: December - Peak holiday demand, Month 4: January - Post-holiday decline. Country summary: Total 4-month forecast is 3450, driven by strong historical performance and seasonal peaks. OMN ANALYSIS: Historical performance showed 30d sales at 136 and 90d at 640. Current stock is 0, indicating out-of-stock. Forecast based on historical demand. Seasonal adjustments increased demand in November and December. Trend adjustments were minimal. Monthly forecast rationale: Month 1: October - Moderate demand based on historical, Month 2: November - Increased demand for pre-holiday, Month 3: December - Peak holiday demand, Month 4: January - Post-holiday drop. Country summary: Total 4-month forecast is 650, driven by historical demand and seasonal peaks. QTR ANALYSIS: Historical performance showed 30d sales at 128 and 90d at 496. Current stock is 0, indicating out-of-stock. Forecast based on historical demand. Seasonal adjustments increased demand in November and December. Trend adjustments were minimal. Monthly forecast rationale: Month 1: October - Moderate demand based on historical, Month 2: November - Increased demand for pre-holiday, Month 3: December - Peak holiday demand, Month 4: January - Post-holiday drop. Country summary: Total 4-month forecast is 610, driven by historical demand and seasonal peaks."
+084COVV180200,"{
+  ""item_code"": ""084COVV180200"",
+  ""description"": ""LUXE WORRY FREE POCKETED W/ VISCO FOAM 32 CM 180X200"",
+  ""department"": ""Mattress"",
+  ""group_value"": ""Pocketed Spring"",
+  ""sub_group"": ""Visco Foam"",
+  ""pcode"": ""C"",
+  ""hem"": ""Mid"",
+  ""lead_time_days"": 120,
+  ""territories"": {
+    ""KSA"": {
+      ""csrot"": ""KSA"",
+      ""department"": ""Mattress"",
+      ""description"": ""LUXE WORRY FREE POCKETED W/ VISCO FOAM 32 CM 180X200"",
+      ""group_value"": ""Pocketed Spring"",
+      ""hem"": ""High"",
+      ""hem_description"": ""Target price level of product (high-end)"",
+      ""item_code"": ""084COVV180200"",
+      ""pcode"": ""C"",
+      ""pcode_description"": ""Continued Lines \u2013 will be continued for longer period - called CORE LINES"",
+      ""sub_group"": ""Visco Foam""
+    },
+    ""UAE"": {
+      ""csrot"": ""UAE"",
+      ""department"": ""Mattress"",
+      ""description"": ""LUXE WORRY FREE POCKETED W/ VISCO FOAM 32 CM 180X200"",
+      ""group_value"": ""Pocketed Spring"",
+      ""hem"": ""Mid"",
+      ""hem_description"": ""Target price level of product (mid-level)"",
+      ""item_code"": ""084COVV180200"",
+      ""pcode"": ""C"",
+      ""pcode_description"": ""Continued Lines \u2013 will be continued for longer period - called CORE LINES"",
+      ""sub_group"": ""Visco Foam""
+    },
+    ""QTR"": {
+      ""csrot"": ""QTR"",
+      ""department"": ""Mattress"",
+      ""description"": ""LUXE WORRY FREE POCKETED W/ VISCO FOAM 32 CM 180X200"",
+      ""group_value"": ""Pocketed Spring"",
+      ""hem"": ""Mid"",
+      ""hem_description"": ""Target price level of product (mid-level)"",
+      ""item_code"": ""084COVV180200"",
+      ""pcode"": ""C"",
+      ""pcode_description"": ""Continued Lines \u2013 will be continued for longer period - called CORE LINES"",
+      ""sub_group"": ""Visco Foam""
+    },
+    ""OMN"": {
+      ""csrot"": ""OMN"",
+      ""department"": ""Mattress"",
+      ""description"": ""LUXE WORRY FREE POCKETED W/ VISCO FOAM 32 CM 180X200"",
+      ""group_value"": ""Pocketed Spring"",
+      ""hem"": ""Mid"",
+      ""hem_description"": ""Target price level of product (mid-level)"",
+      ""item_code"": ""084COVV180200"",
+      ""pcode"": ""C"",
+      ""pcode_description"": ""Continued Lines \u2013 will be continued for longer period - called CORE LINES"",
+      ""sub_group"": ""Visco Foam""
+    }
+  },
+  ""avg_cost"": 752.55,
+  ""avg_sales"": 1476.65,
+  ""avg_margin_pct"": -456.18,
+  ""past_sales_data"": {
+    ""total_30d_qty"": 880,
+    ""total_90d_qty"": 3128,
+    ""total_90d_sales"": 4006816.48,
+    ""by_territory"": {
+      ""KSA"": {
+        ""qty_30d"": 48,
+        ""qty_90d"": 216,
+        ""sales_30d"": 67721.59999999999,
+        ""sales_90d"": 297011.12000000005,
+        ""daily_rate_30d"": 1.6,
+        ""daily_rate_90d"": 2.4
+      },
+      ""UAE"": {
+        ""qty_30d"": 488,
+        ""qty_90d"": 1736,
+        ""sales_30d"": 601275.68,
+        ""sales_90d"": 2158055.52,
+        ""daily_rate_30d"": 16.27,
+        ""daily_rate_90d"": 19.29
+      },
+      ""OMN"": {
+        ""qty_30d"": 200,
+        ""qty_90d"": 608,
+        ""sales_30d"": 267008.39999999997,
+        ""sales_90d"": 822482.4000000001,
+        ""daily_rate_30d"": 6.67,
+        ""daily_rate_90d"": 6.76
+      },
+      ""QTR"": {
+        ""qty_30d"": 144,
+        ""qty_90d"": 568,
+        ""sales_30d"": 182732.96,
+        ""sales_90d"": 729267.44,
+        ""daily_rate_30d"": 4.8,
+        ""daily_rate_90d"": 6.31
+      }
+    }
+  }
+}",4120,50,60,70,40,220,220,56,164,123418.2,500,600,700,400,2200,2200,432,1768,1330508.4,220,260,300,180,960,960,0,960,722448.0,160,200,240,140,740,740,0,740,556887.0,752.55,4120,3632,2733261.6,0,"OVERALL APPROACH: 1. Overall forecasting strategy: My approach is to use historical sales data as the baseline and adjust for seasonal and trend factors, while being highly conservative due to the negative margin. 2. Historical margin analysis (REQUIRED): Given the historical margin of -456.18%, I decreased the forecast because the negative margin indicates that the product is not profitable, necessitating a cautious approach to avoid overstocking. 3. Product-seasonal alignment: The product's attributes such as visco foam and pocketed design align with the seasonal preference for comfort during the colder months, particularly in November and December. 4. Product-trend alignment: The product's modern design and functional features align with current trends, justifying a slight increase in forecast for trend alignment. 5. Stock availability considerations: UAE has sufficient stock, while OMN and QTR have zero stock, indicating potential out-of-stock situations. This necessitates forecasting based on historical demand rather than recent sales. 6. Keyword safety impact: With a HIGH keyword safety indicator, I remained conservative to avoid over-forecasting. DETAILED ANALYSIS BY COUNTRY: KSA ANALYSIS: 1. Historical performance: KSA sold 48 units in the last 30 days and 216 in the last 90 days. 2. Stock situation: Current stock is 56 units, indicating a low stock level. 3. Seasonal adjustments: Moderate demand expected in October, increasing in November and December due to pre-holiday and holiday seasons, then decreasing in January. 4. Trend adjustments: The product's modern design supports a slight increase in forecast. 5. Monthly forecast rationale: - Month 1: October - Moderate demand, slight increase from baseline. - Month 2: November - Pre-holiday demand increase. - Month 3: December - Peak holiday demand. - Month 4: January - Post-holiday demand decrease. 6. Country summary: Total 4-month forecast is 220 units, driven by seasonal demand increases. UAE ANALYSIS: 1. Historical performance: UAE sold 488 units in the last 30 days and 1736 in the last 90 days. 2. Stock situation: Current stock is 432 units, sufficient to meet demand. 3. Seasonal adjustments: High demand expected in November and December due to holiday season. 4. Trend adjustments: Product aligns with trends, supporting forecast increases. 5. Monthly forecast rationale: - Month 1: October - Moderate demand, slight increase. - Month 2: November - High pre-holiday demand. - Month 3: December - Peak holiday demand. - Month 4: January - Lower post-holiday demand. 6. Country summary: Total 4-month forecast is 2200 units, reflecting strong demand and stock availability. OMN ANALYSIS: 1. Historical performance: OMN sold 200 units in the last 30 days and 608 in the last 90 days. 2. Stock situation: Zero stock indicates out-of-stock situation. 3. Seasonal adjustments: Increased demand in November and December due to holidays. 4. Trend adjustments: Product's features align with trends, supporting demand. 5. Monthly forecast rationale: - Month 1: October - Moderate demand, based on historical sales. - Month 2: November - Increased demand for holidays. - Month 3: December - Peak holiday demand. - Month 4: January - Decreased post-holiday demand. 6. Country summary: Total 4-month forecast is 960 units, reflecting historical demand patterns. QTR ANALYSIS: 1. Historical performance: QTR sold 144 units in the last 30 days and 568 in the last 90 days. 2. Stock situation: Zero stock indicates out-of-stock situation. 3. Seasonal adjustments: Demand increases in November and December due to holidays. 4. Trend adjustments: Product aligns with current trends, supporting demand. 5. Monthly forecast rationale: - Month 1: October - Moderate demand, based on historical sales. - Month 2: November - Increased demand for holidays. - Month 3: December - Peak holiday demand. - Month 4: January - Decreased post-holiday demand. 6. Country summary: Total 4-month forecast is 740 units, reflecting historical demand patterns."
+081COVS180200,"{
+  ""item_code"": ""081COVS180200"",
+  ""description"": ""SWORD WORRY FREE MICRO POCKETED W/ OPEN CELL S. SOFT FOAM 34 CM 180X200"",
+  ""department"": ""Mattress"",
+  ""group_value"": ""Pocketed Spring"",
+  ""sub_group"": ""Memory Foam"",
+  ""pcode"": ""C"",
+  ""hem"": ""High"",
+  ""lead_time_days"": 120,
+  ""territories"": {
+    ""KSA"": {
+      ""csrot"": ""KSA"",
+      ""department"": ""Mattress"",
+      ""description"": ""SWORD WORRY FREE MICRO POCKETED W/ OPEN CELL S. SOFT FOAM 34 CM 180X200"",
+      ""group_value"": ""Pocketed Spring"",
+      ""hem"": ""Mid"",
+      ""hem_description"": ""Target price level of product (mid-level)"",
+      ""item_code"": ""081COVS180200"",
+      ""pcode"": ""C"",
+      ""pcode_description"": ""Continued Lines \u2013 will be continued for longer period - called CORE LINES"",
+      ""sub_group"": ""Memory Foam""
+    },
+    ""QTR"": {
+      ""csrot"": ""QTR"",
+      ""department"": ""Mattress"",
+      ""description"": ""SWORD WORRY FREE MICRO POCKETED W/ OPEN CELL S. SOFT FOAM 34 CM 180X200"",
+      ""group_value"": ""Pocketed Spring"",
+      ""hem"": ""High"",
+      ""hem_description"": ""Target price level of product (high-end)"",
+      ""item_code"": ""081COVS180200"",
+      ""pcode"": ""C"",
+      ""pcode_description"": ""Continued Lines \u2013 will be continued for longer period - called CORE LINES"",
+      ""sub_group"": ""Memory Foam""
+    },
+    ""OMN"": {
+      ""csrot"": ""OMN"",
+      ""department"": ""Mattress"",
+      ""description"": ""SWORD WORRY FREE MICRO POCKETED W/ OPEN CELL S. SOFT FOAM 34 CM 180X200"",
+      ""group_value"": ""Pocketed Spring"",
+      ""hem"": ""High"",
+      ""hem_description"": ""Target price level of product (high-end)"",
+      ""item_code"": ""081COVS180200"",
+      ""pcode"": ""C"",
+      ""pcode_description"": ""Continued Lines \u2013 will be continued for longer period - called CORE LINES"",
+      ""sub_group"": ""Memory Foam""
+    },
+    ""UAE"": {
+      ""csrot"": ""UAE"",
+      ""department"": ""Mattress"",
+      ""description"": ""SWORD WORRY FREE MICRO POCKETED W/ OPEN CELL S. SOFT FOAM 34 CM 180X200"",
+      ""group_value"": ""Pocketed Spring"",
+      ""hem"": ""Mid"",
+      ""hem_description"": ""Target price level of product (mid-level)"",
+      ""item_code"": ""081COVS180200"",
+      ""pcode"": ""C"",
+      ""pcode_description"": ""Continued Lines \u2013 will be continued for longer period - called CORE LINES"",
+      ""sub_group"": ""Memory Foam""
+    }
+  },
+  ""avg_cost"": 716.0,
+  ""avg_sales"": 1495.04,
+  ""avg_margin_pct"": -957.75,
+  ""past_sales_data"": {
+    ""total_30d_qty"": 768,
+    ""total_90d_qty"": 3040,
+    ""total_90d_sales"": 3888498.7199999997,
+    ""by_territory"": {
+      ""KSA"": {
+        ""qty_30d"": 48,
+        ""qty_90d"": 128,
+        ""sales_30d"": 78678.16000000002,
+        ""sales_90d"": 208117.36,
+        ""daily_rate_30d"": 1.6,
+        ""daily_rate_90d"": 1.42
+      },
+      ""UAE"": {
+        ""qty_30d"": 472,
+        ""qty_90d"": 1904,
+        ""sales_30d"": 574864.48,
+        ""sales_90d"": 2297282.4,
+        ""daily_rate_30d"": 15.73,
+        ""daily_rate_90d"": 21.16
+      },
+      ""OMN"": {
+        ""qty_30d"": 168,
+        ""qty_90d"": 656,
+        ""sales_30d"": 228724.48,
+        ""sales_90d"": 884391.7599999999,
+        ""daily_rate_30d"": 5.6,
+        ""daily_rate_90d"": 7.29
+      },
+      ""QTR"": {
+        ""qty_30d"": 80,
+        ""qty_90d"": 352,
+        ""sales_30d"": 111267.19999999998,
+        ""sales_90d"": 498707.20000000007,
+        ""daily_rate_30d"": 2.67,
+        ""daily_rate_90d"": 3.91
+      }
+    }
+  }
+}",3020,40,45,50,35,170,170,144,26,18616.0,450,500,550,400,1900,1900,208,1692,1211472.0,150,170,190,140,650,650,0,650,465400.0,70,80,90,60,300,300,0,300,214800.0,716.0,3020,2668,1910288.0,0,"OVERALL APPROACH: My overall forecasting strategy was to start from the historical baseline and apply adjustments based on seasonal intelligence, trend alignment, and stock availability. Given the historical margin of -957.75%, I decreased the forecast because the negative margin indicates a need for extreme conservatism to avoid overestimating demand and incurring losses. Product-seasonal alignment suggests moderate demand in October, high in November and December, and lower in January. The product's modern design and functional features align with current trends, supporting a slight increase in forecast. Stock availability was crucial, especially for territories with zero stock, where I forecasted based on historical demand. The HIGH keyword safety prompted a conservative approach, reducing forecasts by 10-20%.
+
+KSA ANALYSIS: Historical performance shows 48 units sold in the last 30 days and 128 in the last 90 days, with a current stock of 144 units. The stock situation is stable, indicating no out-of-stock issues. Seasonal adjustments reflect moderate demand in October, increasing in November and December, and dropping in January. Trend adjustments are minimal due to stable stock. Monthly forecast rationale: Month 1: October - Moderate demand expected, Month 2: November - Increase due to pre-holiday demand, Month 3: December - Peak demand during holidays, Month 4: January - Post-holiday decline. Country summary: Total 4-month forecast is 170 units, driven by stable stock and seasonal demand patterns.
+
+UAE ANALYSIS: Historical performance shows 472 units sold in the last 30 days and 1904 in the last 90 days, with a current stock of 208 units. The stock situation is adequate, supporting strong demand. Seasonal adjustments reflect high demand in November and December. Trend adjustments support a slight increase due to alignment with modern design trends. Monthly forecast rationale: Month 1: October - Strong demand continuation, Month 2: November - Peak pre-holiday demand, Month 3: December - Continued high demand during holidays, Month 4: January - Decline post-holiday. Country summary: Total 4-month forecast is 1900 units, driven by strong historical performance and seasonal demand.
+
+OMN ANALYSIS: Historical performance shows 168 units sold in the last 30 days and 656 in the last 90 days, with zero current stock indicating out-of-stock issues. Seasonal adjustments reflect high demand in November and December. Trend adjustments are minimal due to stock issues. Monthly forecast rationale: Month 1: October - Forecast based on historical demand despite zero stock, Month 2: November - Increase due to high seasonal demand, Month 3: December - Peak demand during holidays, Month 4: January - Decline post-holiday. Country summary: Total 4-month forecast is 650 units, driven by historical demand and seasonal patterns.
+
+QTR ANALYSIS: Historical performance shows 80 units sold in the last 30 days and 352 in the last 90 days, with zero current stock indicating out-of-stock issues. Seasonal adjustments reflect moderate to high demand in November and December. Trend adjustments are minimal due to stock issues. Monthly forecast rationale: Month 1: October - Forecast based on historical demand despite zero stock, Month 2: November - Increase due to high seasonal demand, Month 3: December - Peak demand during holidays, Month 4: January - Decline post-holiday. Country summary: Total 4-month forecast is 300 units, driven by historical demand and seasonal patterns."

@@ -1,0 +1,693 @@
+
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <meta charset="utf-8">
+        <title>Demand Forecasting Process Documentation</title>
+        <style>
+            @media print {
+                @page {
+                    size: A4;
+                    margin: 2cm;
+                }
+                body {
+                    font-size: 11pt;
+                }
+            }
+            body {
+                font-family: Arial, sans-serif;
+                line-height: 1.6;
+                margin: 40px;
+                color: #333;
+                max-width: 900px;
+            }
+            h1 {
+                color: #2c3e50;
+                border-bottom: 3px solid #3498db;
+                padding-bottom: 10px;
+                page-break-after: avoid;
+            }
+            h2 {
+                color: #34495e;
+                border-bottom: 2px solid #ecf0f1;
+                padding-bottom: 5px;
+                margin-top: 30px;
+                page-break-after: avoid;
+            }
+            h3 {
+                color: #555;
+                margin-top: 20px;
+                page-break-after: avoid;
+            }
+            code {
+                background-color: #f4f4f4;
+                padding: 2px 6px;
+                border-radius: 3px;
+                font-family: 'Courier New', monospace;
+                font-size: 0.9em;
+            }
+            pre {
+                background-color: #f4f4f4;
+                padding: 15px;
+                border-radius: 5px;
+                overflow-x: auto;
+                page-break-inside: avoid;
+            }
+            pre code {
+                background-color: transparent;
+                padding: 0;
+            }
+            table {
+                border-collapse: collapse;
+                width: 100%;
+                margin: 20px 0;
+                page-break-inside: avoid;
+            }
+            th, td {
+                border: 1px solid #ddd;
+                padding: 12px;
+                text-align: left;
+            }
+            th {
+                background-color: #3498db;
+                color: white;
+            }
+            tr:nth-child(even) {
+                background-color: #f2f2f2;
+            }
+            ul, ol {
+                margin: 10px 0;
+                padding-left: 30px;
+            }
+            li {
+                margin: 5px 0;
+            }
+            hr {
+                border: none;
+                border-top: 2px solid #ecf0f1;
+                margin: 30px 0;
+            }
+            blockquote {
+                border-left: 4px solid #3498db;
+                margin: 20px 0;
+                padding-left: 20px;
+                color: #555;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Demand Forecasting Process Documentation</h1>
+<h2>Overview</h2>
+<p>End-to-end demand forecasting system for top 50 core SKUs using LLM-based forecasting, seasonal intelligence, trend analysis, and quantile-based rationalization.</p>
+<hr />
+<h2>Data Flow</h2>
+<pre><code>Database Tables
+    ↓
+[Step 1] Extract Top 50 Core Items
+    ↓
+top_50_core_items.csv
+    ↓
+[Step 2] Keyword Revenue Mapping
+    ↓
+keyword_revenue_mapping_top50.csv
+    ↓
+[Step 3] Generate Quantile Master
+    ↓
+quantile_master_csrot_department.csv
+    ↓
+[Step 4] Generate Forecasts (uses all above)
+    ↓
+forecast_top50_4months_YYYYMMDD_HHMMSS.xlsx
+</code></pre>
+<hr />
+<h2>Step 1: Top 50 Core Items Selection</h2>
+<p><strong>Script</strong>: <code>Code/extract_top_core_items.py</code></p>
+<p><strong>Usage</strong>:</p>
+<pre><code class="language-bash">cd Code
+python extract_top_core_items.py
+</code></pre>
+<p><strong>Database Query</strong>:</p>
+<pre><code class="language-sql">SELECT item_code, sku_details, sales_by_territory, lead_time_days 
+FROM sku_master
+</code></pre>
+<p><strong>Data Wrangling</strong>:
+1. <strong>Filter Core Lines</strong>: Extract <code>pcode</code> from <code>sku_details</code> JSON field
+   - Filter: <code>pcode IN ('C', 'K', 'P')</code> (Continued, Key, Promotional lines)
+   - Source: <code>sku_master.sku_details</code> (JSON) → <code>pcode</code> field</p>
+<ol>
+<li><strong>Extract Sales Data</strong>: Parse <code>sales_by_territory</code> JSON field</li>
+<li>Source: <code>sku_master.sales_by_territory</code> (JSON)</li>
+<li>Structure: <code>{"KSA": {"sales_90d": value, ...}, "UAE": {...}, "OMN": {...}, "QTR": {...}}</code></li>
+<li>Calculation: Sum <code>sales_90d</code> across all territories (KSA, UAE, OMN, QTR)</li>
+<li>
+<p>Formula: <code>total_sales_90d = Σ(sales_90d[territory])</code> for all territories</p>
+</li>
+<li>
+<p><strong>Ranking</strong>: Sort by <code>total_sales_90d</code> (descending)</p>
+</li>
+<li>
+<p><strong>Selection</strong>: Top 50 items</p>
+</li>
+</ol>
+<p><strong>Output</strong>: <code>Artifacts/top_50_core_items.csv</code>
+- Columns: <code>item_code</code>, <code>description</code>, <code>department</code>, <code>group_value</code>, <code>sub_group</code>, <code>pcode</code>, <code>hem</code>, <code>sales_90d</code>, <code>sales_by_territory</code> (JSON), <code>lead_time_days</code></p>
+<p><strong>Key Database Fields</strong>:
+- Table: <code>sku_master</code>
+- Fields: <code>item_code</code>, <code>sku_details</code> (JSON), <code>sales_by_territory</code> (JSON), <code>lead_time_days</code></p>
+<hr />
+<h2>Step 2: Keyword Revenue Mapping</h2>
+<p><strong>Script</strong>: <code>Code/keyword_revenue_mapping.py</code></p>
+<p><strong>Usage</strong>:</p>
+<pre><code class="language-bash">cd Code
+python keyword_revenue_mapping.py
+</code></pre>
+<p><strong>Input</strong>: <code>Artifacts/top_50_core_items.csv</code></p>
+<p><strong>Database Query</strong>:</p>
+<pre><code class="language-sql">SELECT item_code, sku_details, sales_by_territory 
+FROM sku_master
+WHERE item_code IN (top_50_item_codes)
+</code></pre>
+<p><strong>Data Wrangling</strong>:</p>
+<ol>
+<li><strong>Keyword Extraction</strong> (per SKU):</li>
+<li>Model: <code>sentence-transformers/all-MiniLM-L6-v2</code> (via KeyBERT)</li>
+<li>Source: <code>sku_details</code> JSON → <code>description</code> field</li>
+<li>Parameters:<ul>
+<li>N-gram range: (1, 3) words</li>
+<li>Top N: 10 keywords per SKU</li>
+<li>MMR diversity: 0.5</li>
+</ul>
+</li>
+<li>
+<p>Output: List of (keyword_phrase, relevance_score) tuples</p>
+</li>
+<li>
+<p><strong>Revenue Mapping</strong>:</p>
+</li>
+<li>For each SKU:<ul>
+<li>Extract <code>sales_90d</code> from <code>sales_by_territory</code> JSON (summed across territories)</li>
+<li>For each extracted keyword:</li>
+<li>Add <code>sales_90d</code> to keyword's total revenue</li>
+<li>Formula: <code>keyword_revenue[keyword] += sales_90d</code></li>
+</ul>
+</li>
+<li>
+<p>Keywords appearing in multiple SKUs accumulate revenue additively</p>
+</li>
+<li>
+<p><strong>Scoring</strong> (0-1 scale):</p>
+</li>
+<li>Find maximum revenue: <code>max_revenue = max(keyword_revenue.values())</code></li>
+<li>Normalize: <code>score = keyword_revenue / max_revenue</code></li>
+<li>Round to 2 decimal places</li>
+</ol>
+<p><strong>Output</strong>: <code>Artifacts/keyword_revenue_mapping_top50.csv</code>
+- Columns: <code>keyword</code>, <code>total_revenue</code>, <code>sku_count</code>, <code>score</code></p>
+<p><strong>Usage in Forecasting</strong>:
+- Keywords with <code>score &gt; 0.15</code> trigger "keyword safety" indicator
+- LLM uses this to be more conservative in forecasting</p>
+<hr />
+<h2>Step 3: Quantile Master Table Generation</h2>
+<p><strong>Script</strong>: <code>Code/generate_quantile_master.py</code></p>
+<p><strong>Usage</strong>:</p>
+<pre><code class="language-bash">cd Code
+python generate_quantile_master.py
+</code></pre>
+<p><strong>Database Query</strong>:</p>
+<pre><code class="language-sql">SELECT 
+    &quot;Territory&quot; as c_srot,
+    &quot;Department_Desc&quot; as department,
+    CAST(REPLACE(&quot;Qty_Receipt&quot;, ',', '') AS NUMERIC) as qty_receipt
+FROM &quot;Receipt_details_from_2023_till_dateSheet1&quot;
+WHERE &quot;Territory&quot; IS NOT NULL
+  AND &quot;Department_Desc&quot; IS NOT NULL
+  AND &quot;Qty_Receipt&quot; IS NOT NULL
+  AND &quot;Qty_Receipt&quot; != ''
+  AND TRIM(&quot;Qty_Receipt&quot;) != ''
+  AND CAST(REPLACE(&quot;Qty_Receipt&quot;, ',', '') AS NUMERIC) &gt; 0
+ORDER BY &quot;Territory&quot;, &quot;Department_Desc&quot;, CAST(REPLACE(&quot;Qty_Receipt&quot;, ',', '') AS NUMERIC)
+</code></pre>
+<p><strong>Data Wrangling</strong>:</p>
+<ol>
+<li><strong>Data Cleaning</strong>:</li>
+<li>Remove commas from <code>Qty_Receipt</code> (e.g., "2,280" → 2280)</li>
+<li>
+<p>Filter: <code>qty_receipt &gt; 0</code></p>
+</li>
+<li>
+<p><strong>Grouping</strong>:</p>
+</li>
+<li>Group by: <code>(Territory, Department_Desc)</code></li>
+<li>
+<p>Each group contains all individual receipt quantities for that combination</p>
+</li>
+<li>
+<p><strong>Quantile Calculation</strong> (per group):</p>
+</li>
+<li>Q25: <code>numpy.percentile(receipt_qtys, 25)</code> - 25th percentile</li>
+<li>Q50: <code>numpy.percentile(receipt_qtys, 50)</code> - Median</li>
+<li>Q75: <code>numpy.percentile(receipt_qtys, 75)</code> - 75th percentile</li>
+<li>Q100: <code>numpy.percentile(receipt_qtys, 100)</code> - Maximum</li>
+<li>Mean: <code>numpy.mean(receipt_qtys)</code></li>
+<li>Std: <code>numpy.std(receipt_qtys)</code></li>
+<li>Count: Number of receipt records</li>
+</ol>
+<p><strong>Output</strong>: <code>Artifacts/quantile_master_csrot_department.csv</code>
+- Columns: <code>c_srot</code>, <code>department</code>, <code>q25</code>, <code>q50</code>, <code>q75</code>, <code>q100</code>, <code>mean</code>, <code>std</code>, <code>receipt_count</code></p>
+<p><strong>Key Database Fields</strong>:
+- Table: <code>Receipt_details_from_2023_till_dateSheet1</code>
+- Fields: <code>Territory</code>, <code>Department_Desc</code>, <code>Qty_Receipt</code> (string with commas)</p>
+<p><strong>Purpose</strong>: Represents typical order sizes per territory/department for rationalizing forecasts</p>
+<hr />
+<h2>Step 4: Demand Forecasting</h2>
+<p><strong>Script</strong>: <code>Code/generate_forecast_top50.py</code></p>
+<p><strong>Usage</strong>:</p>
+<pre><code class="language-bash">cd Code
+python generate_forecast_top50.py
+</code></pre>
+<p><strong>Inputs</strong>:
+- <code>Artifacts/top_50_core_items.csv</code>
+- <code>Artifacts/keyword_revenue_mapping_top50.csv</code>
+- <code>Artifacts/quantile_master_csrot_department.csv</code></p>
+<p><strong>Forecast Window</strong>:
+- Start: October (month 10) - since last data is September
+- Months: October, November, December, January
+- Column names: <code>Oct_25</code>, <code>Nov_25</code>, <code>Dec_25</code>, <code>Jan_26</code> (format: <code>{MonthAbbrev}_{YY}</code>)</p>
+<hr />
+<h3>4.1 Data Preparation</h3>
+<p><strong>Database Queries</strong>:</p>
+<ol>
+<li><strong>SKU Master Data</strong>:</li>
+</ol>
+<pre><code class="language-sql">SELECT item_code, sku_details, stock_by_territory, sales_by_territory, lead_time_days
+FROM sku_master
+WHERE item_code IN (top_50_item_codes)
+</code></pre>
+<p><strong>Fields Used</strong>:
+- <code>sku_details</code> (JSON): <code>description</code>, <code>department</code>, <code>group_value</code>, <code>sub_group</code>, <code>pcode</code>, <code>hem</code>, <code>csrot</code>
+- <code>stock_by_territory</code> (JSON): <code>{"KSA": {"stock_qty": value}, "UAE": {...}, ...}</code>
+- <code>sales_by_territory</code> (JSON): <code>{"KSA": {"qty_30d": value, "qty_90d": value, "sales_30d": value, "sales_90d": value}, ...}</code></p>
+<ol>
+<li><strong>Financial Metrics</strong> (per item_code):</li>
+</ol>
+<pre><code class="language-sql">SELECT 
+    AVG(cost_col) as avg_cost,
+    AVG(sales_col) as avg_sales,
+    COUNT(*) as record_count
+FROM furplan_sales
+WHERE item_code = %s
+  AND cost_col IS NOT NULL
+  AND sales_col IS NOT NULL
+  AND cost_col &gt; 0
+</code></pre>
+<p><strong>Margin Calculation</strong>:
+- Formula: <code>avg_margin_pct = ((avg_sales - avg_cost) / avg_cost) * 100</code>
+- Uses same rounded <code>avg_cost</code> and <code>avg_sales</code> values stored in SKU_info for consistency</p>
+<p><strong>Key Database Fields</strong>:
+- Table: <code>furplan_sales</code>
+- Fields: <code>item_code</code>, <code>cost_aed</code> (or <code>cost</code>), <code>sales_aed</code> (or <code>sales</code>)</p>
+<ol>
+<li><strong>Seasonal Intelligence</strong> (per month, territory, department, group, sub_group):</li>
+</ol>
+<pre><code class="language-sql">SELECT 
+    item_description,
+    SUM(sales_aed) as total_revenue,
+    SUM(ordered_qty) as total_qty
+FROM furplan_sales
+WHERE c_srot = %s 
+  AND department = %s 
+  AND &quot;group&quot; = %s 
+  AND sub_group = %s
+  AND EXTRACT(MONTH FROM order_date) = %s
+GROUP BY item_description
+HAVING SUM(ordered_qty) &gt;= 1 AND SUM(sales_aed) &gt;= 100
+ORDER BY (SUM(sales_aed) + SUM(ordered_qty) * 100) DESC
+LIMIT 30
+</code></pre>
+<p><strong>Key Database Fields</strong>:
+- Table: <code>furplan_sales</code>
+- Fields: <code>c_srot</code>, <code>department</code>, <code>group</code>, <code>sub_group</code>, <code>order_date</code>, <code>item_description</code>, <code>sales_aed</code>, <code>ordered_qty</code></p>
+<hr />
+<h3>4.2 Historical Data Analysis</h3>
+<p><strong>For each SKU</strong>:</p>
+<ol>
+<li><strong>Parse Sales History</strong>:</li>
+<li>Source: <code>sales_by_territory</code> JSON from <code>sku_master</code></li>
+<li>
+<p>Extract per territory (KSA, UAE, OMN, QTR):</p>
+<ul>
+<li><code>qty_30d</code>: Quantity sold in last 30 days</li>
+<li><code>qty_90d</code>: Quantity sold in last 90 days</li>
+<li><code>sales_30d</code>: Sales value in last 30 days</li>
+<li><code>sales_90d</code>: Sales value in last 90 days</li>
+</ul>
+</li>
+<li>
+<p><strong>Baseline Forecast Calculation</strong>:</p>
+</li>
+<li>Daily rates:<ul>
+<li><code>daily_rate_30d = qty_30d / 30.0</code></li>
+<li><code>daily_rate_90d = qty_90d / 90.0</code></li>
+</ul>
+</li>
+<li>Base daily rate selection:<ul>
+<li>If <code>daily_rate_30d &gt; 0</code>:</li>
+<li>If <code>daily_rate_30d &gt; daily_rate_90d * 1.1</code> (accelerating):<ul>
+<li><code>base_daily_rate = (daily_rate_30d * 0.7) + (daily_rate_90d * 0.3)</code></li>
+</ul>
+</li>
+<li>Else:<ul>
+<li><code>base_daily_rate = daily_rate_30d</code></li>
+</ul>
+</li>
+<li>Else:</li>
+<li><code>base_daily_rate = daily_rate_90d</code></li>
+</ul>
+</li>
+<li>
+<p>Monthly baseline:</p>
+<ul>
+<li><code>monthly_baseline = base_daily_rate * 30</code></li>
+</ul>
+</li>
+<li>
+<p><strong>Stock Analysis</strong>:</p>
+</li>
+<li>Source: <code>stock_by_territory</code> JSON from <code>sku_master</code></li>
+<li>Extract: <code>stock_qty</code> per territory</li>
+<li>Out-of-stock detection: <code>stock_qty == 0 AND qty_90d &gt; 0</code></li>
+</ol>
+<hr />
+<h3>4.3 LLM Forecast Generation</h3>
+<p><strong>Prompt Components</strong>:</p>
+<ol>
+<li><strong>Product Information</strong>:</li>
+<li>Description from <code>sku_details.description</code></li>
+<li>
+<p>Department, group, sub_group from <code>sku_details</code></p>
+</li>
+<li>
+<p><strong>Historical Sales Data</strong>:</p>
+</li>
+<li>Total 30d/90d quantities and sales</li>
+<li>Territory-wise breakdown with daily rates</li>
+<li>
+<p>Baseline monthly forecast</p>
+</li>
+<li>
+<p><strong>Stock Information</strong>:</p>
+</li>
+<li>Current stock levels by territory</li>
+<li>
+<p>Out-of-stock warnings</p>
+</li>
+<li>
+<p><strong>Financial Metrics</strong>:</p>
+</li>
+<li>Average cost price: <code>avg_cost</code> (AED)</li>
+<li>Average sales price: <code>avg_sales</code> (AED)</li>
+<li>
+<p>Average margin %: <code>((avg_sales - avg_cost) / avg_cost) * 100</code></p>
+</li>
+<li>
+<p><strong>Seasonal Intelligence</strong> (4 months):</p>
+</li>
+<li>Top 30 items per month in same segment</li>
+<li>
+<p>Popular materials, colors, styles extracted from descriptions</p>
+</li>
+<li>
+<p><strong>Trend Intelligence</strong>:</p>
+</li>
+<li>
+<p>Static: "Current market trends show preference for modern designs, neutral colors, and functional storage solutions."</p>
+</li>
+<li>
+<p><strong>Quantile Reference</strong> (informational only):</p>
+</li>
+<li>Q25, Q50, Q75, Q100 per territory/department</li>
+<li>
+<p>NOT used to constrain forecasts</p>
+</li>
+<li>
+<p><strong>Keyword Safety</strong>:</p>
+</li>
+<li>HIGH if any keyword score &gt; 0.15</li>
+<li>NORMAL otherwise</li>
+</ol>
+<p><strong>LLM Decision Logic</strong>:</p>
+<ul>
+<li><strong>Margin-Based</strong>:</li>
+<li>High margin (&gt;50%): More aggressive if signals strong</li>
+<li>Medium margin (25-50%): Balanced approach</li>
+<li>Low margin (10-25%): Conservative</li>
+<li>Very low margin (&lt;10%): Very conservative</li>
+<li>
+<p>Negative margin: Extremely conservative</p>
+</li>
+<li>
+<p><strong>Seasonal Alignment</strong>: Product attributes vs. seasonal preferences</p>
+</li>
+<li><strong>Trend Alignment</strong>: Product features vs. market trends</li>
+<li><strong>Stock Availability</strong>: Adjust for out-of-stock situations</li>
+<li><strong>Keyword Safety</strong>: More conservative if HIGH</li>
+</ul>
+<p><strong>LLM Output Format</strong>:</p>
+<pre><code class="language-json">{
+    &quot;ksa&quot;: {
+        &quot;month1_qty&quot;: &lt;number&gt;,
+        &quot;month2_qty&quot;: &lt;number&gt;,
+        &quot;month3_qty&quot;: &lt;number&gt;,
+        &quot;month4_qty&quot;: &lt;number&gt;,
+        &quot;total_4month&quot;: &lt;sum&gt;
+    },
+    &quot;uae&quot;: {...},
+    &quot;omn&quot;: {...},
+    &quot;qtr&quot;: {...},
+    &quot;total_4month_demand&quot;: &lt;sum across all&gt;,
+    &quot;reasoning&quot;: &quot;&lt;structured text&gt;&quot;
+}
+</code></pre>
+<p><strong>Reasoning Structure</strong> (required by LLM):</p>
+<pre><code>OVERALL APPROACH:
+1. Overall forecasting strategy
+2. Historical margin analysis (REQUIRED - must explicitly state how margin influenced decisions)
+3. Product-seasonal alignment
+4. Product-trend alignment
+5. Stock availability considerations
+6. Keyword safety impact
+
+DETAILED ANALYSIS BY COUNTRY:
+KSA ANALYSIS:
+1. Historical performance
+2. Stock situation
+3. Seasonal adjustments
+4. Trend adjustments
+5. Monthly forecast rationale (Month 1-4)
+6. Country summary
+
+[Same for UAE, OMN, QTR]
+</code></pre>
+<hr />
+<h3>4.4 Rationalization</h3>
+<p><strong>Process</strong> (per country, per month):</p>
+<ol>
+<li><strong>Monthly Rationalization</strong>:</li>
+<li>Input: Monthly forecast from LLM (e.g., <code>month1_qty</code>)</li>
+<li>Lookup: Quantile master for <code>(territory_code, department)</code></li>
+<li>Rules:<ul>
+<li>If <code>monthly_forecast ≤ Q75</code>: Keep as is → <code>rationalized_month = monthly_forecast</code></li>
+<li>If <code>Q75 &lt; monthly_forecast ≤ Q100</code>: Cap at Q75 → <code>rationalized_month = Q75</code></li>
+<li>If <code>monthly_forecast &gt; Q100</code>: Cap at Q100 → <code>rationalized_month = Q100</code></li>
+</ul>
+</li>
+<li>
+<p>If no quantile data: Keep original forecast</p>
+</li>
+<li>
+<p><strong>4-Month Total</strong>:</p>
+</li>
+<li>Sum rationalized monthly forecasts:<ul>
+<li><code>rationalized_4month = Σ(rationalized_month[i])</code> for i = 1 to 4</li>
+</ul>
+</li>
+</ol>
+<p><strong>Purpose</strong>: Ensures forecasts align with typical order sizes from historical receipts</p>
+<hr />
+<h3>4.5 Final Calculations</h3>
+<p><strong>For each country</strong> (KSA, UAE, OMN, QTR):</p>
+<ol>
+<li>
+<p><strong>Forecast Qty</strong>: <code>forecast_qty = LLM_total_4month</code> (unbiased)</p>
+</li>
+<li>
+<p><strong>Rationalized Qty</strong>: <code>rationalized_qty = Σ(rationalized_monthly_forecasts)</code></p>
+</li>
+<li>
+<p><strong>Stock</strong>: <code>stock = stock_by_territory[country]</code> (from <code>sku_master.stock_by_territory</code> JSON)</p>
+</li>
+<li>
+<p><strong>Reorder Qty</strong>: <code>reorder_qty = max(0, rationalized_qty - stock)</code></p>
+</li>
+<li>
+<p><strong>Budget</strong>: <code>budget = reorder_qty × avg_cost</code></p>
+</li>
+</ol>
+<p><strong>Totals</strong>:
+- <code>total_4month_demand = Σ(forecast_qty)</code> across all countries
+- <code>total_rationalized_qty = Σ(rationalized_qty)</code> across all countries
+- <code>total_reorder_qty = Σ(reorder_qty)</code> across all countries
+- <code>total_budget = Σ(budget)</code> across all countries</p>
+<hr />
+<h2>Output Structure</h2>
+<p><strong>File</strong>: <code>Artifacts/forecast_top50_4months_YYYYMMDD_HHMMSS.xlsx</code></p>
+<p><strong>Column Groups</strong>:</p>
+<ol>
+<li><strong>SKU Identification</strong>:</li>
+<li><code>item_code</code>: SKU identifier</li>
+<li><code>product_description</code>: Product description (separate column)</li>
+<li>
+<p><code>sku_master_info</code>: JSON with full SKU details, past sales, financial metrics</p>
+</li>
+<li>
+<p><strong>Total Demand</strong>:</p>
+</li>
+<li>
+<p><code>total_4month_demand</code>: Sum of forecast_qty across all countries</p>
+</li>
+<li>
+<p><strong>Per Country Columns</strong> (KSA, UAE, OMN, QTR):</p>
+</li>
+<li><code>{country}_Oct_25</code>: Monthly forecast for October 2025</li>
+<li><code>{country}_Nov_25</code>: Monthly forecast for November 2025</li>
+<li><code>{country}_Dec_25</code>: Monthly forecast for December 2025</li>
+<li><code>{country}_Jan_26</code>: Monthly forecast for January 2026</li>
+<li><code>{country}_forecast_qty</code>: Original 4-month forecast (unbiased)</li>
+<li><code>{country}_rationalized_qty</code>: Rationalized 4-month quantity</li>
+<li><code>{country}_stock</code>: Current stock level</li>
+<li><code>{country}_reorder_qty</code>: What needs to be ordered (<code>max(0, rationalized_qty - stock)</code>)</li>
+<li>
+<p><code>{country}_budget</code>: Budget for reorder (<code>reorder_qty × avg_cost</code>)</p>
+</li>
+<li>
+<p><strong>Financial Totals</strong>:</p>
+</li>
+<li><code>avg_cost</code>: Average cost price (AED)</li>
+<li><code>total_rationalized_qty</code>: Total across all countries</li>
+<li><code>total_reorder_qty</code>: Total across all countries</li>
+<li>
+<p><code>total_budget</code>: Total budget (AED)</p>
+</li>
+<li>
+<p><strong>Other</strong>:</p>
+</li>
+<li><code>in_transit</code>: Placeholder (currently 0)</li>
+<li><code>Reasoning</code>: LLM-generated reasoning with structured sections (double newlines between sections)</li>
+</ol>
+<p><strong>Excel Formatting</strong>:
+- Color-coded column groups (SKU info: light blue, KSA: light orange, UAE: light blue, OMN: light purple, QTR: light green)
+- Borders around all cells
+- Bold white text on dark blue header
+- Frozen header row
+- No text wrapping for <code>sku_master_info</code> and <code>Reasoning</code> columns
+- Hierarchically indented JSON in <code>sku_master_info</code></p>
+<hr />
+<h2>Database Schema Reference</h2>
+<h3>Table: <code>sku_master</code></h3>
+<p><strong>Key Fields</strong>:
+- <code>item_code</code> (TEXT): SKU identifier
+- <code>sku_details</code> (JSON): Contains:
+  - <code>description</code>: Product description
+  - <code>department</code>: Department name
+  - <code>group_value</code>: Product group
+  - <code>sub_group</code>: Product sub-group
+  - <code>pcode</code>: Product code (C/K/P for core lines)
+  - <code>hem</code>: HEM code
+  - <code>csrot</code>: Territory code
+- <code>stock_by_territory</code> (JSON): <code>{"KSA": {"stock_qty": value}, "UAE": {...}, ...}</code>
+- <code>sales_by_territory</code> (JSON): <code>{"KSA": {"qty_30d": value, "qty_90d": value, "sales_30d": value, "sales_90d": value}, ...}</code>
+- <code>lead_time_days</code> (NUMERIC): Lead time in days</p>
+<h3>Table: <code>furplan_sales</code></h3>
+<p><strong>Key Fields</strong>:
+- <code>item_code</code> (TEXT): SKU identifier
+- <code>c_srot</code> (TEXT): Territory code (KSA, UAE, OMN, QTR)
+- <code>department</code> (TEXT): Department name
+- <code>group</code> (TEXT): Product group
+- <code>sub_group</code> (TEXT): Product sub-group
+- <code>item_description</code> (TEXT): Product description
+- <code>order_date</code> (DATE): Order date
+- <code>cost_aed</code> (NUMERIC): Cost price in AED (or <code>cost</code> column)
+- <code>sales_aed</code> (NUMERIC): Sales price in AED (or <code>sales</code> column)
+- <code>ordered_qty</code> (NUMERIC): Ordered quantity</p>
+<h3>Table: <code>Receipt_details_from_2023_till_dateSheet1</code></h3>
+<p><strong>Key Fields</strong>:
+- <code>Territory</code> (TEXT): Territory code (KSA, UAE, OMN, QTR)
+- <code>Department_Desc</code> (TEXT): Department description
+- <code>Qty_Receipt</code> (TEXT): Receipt quantity (string with commas, e.g., "2,280")</p>
+<hr />
+<h2>Key Calculations Summary</h2>
+<ol>
+<li><strong>Sales Aggregation</strong>: <code>total_sales_90d = Σ(sales_90d[territory])</code> for all territories</li>
+<li><strong>Baseline Forecast</strong>: <code>monthly_baseline = base_daily_rate × 30</code> where <code>base_daily_rate</code> is calculated from 30d/90d rates</li>
+<li><strong>Margin %</strong>: <code>avg_margin_pct = ((avg_sales - avg_cost) / avg_cost) × 100</code></li>
+<li><strong>Rationalization</strong>: Per-month capping based on Q75/Q100 from quantile master</li>
+<li><strong>Reorder Qty</strong>: <code>reorder_qty = max(0, rationalized_qty - stock)</code></li>
+<li><strong>Budget</strong>: <code>budget = reorder_qty × avg_cost</code></li>
+</ol>
+<hr />
+<h2>Execution Order</h2>
+<ol>
+<li><strong>Prerequisites</strong>: Ensure database tables are populated</li>
+<li><code>sku_master</code> with <code>sku_details</code>, <code>sales_by_territory</code>, <code>stock_by_territory</code></li>
+<li><code>furplan_sales</code> with sales transactions</li>
+<li>
+<p><code>Receipt_details_from_2023_till_dateSheet1</code> with receipt data</p>
+</li>
+<li>
+<p><strong>Step 1</strong>: Extract top 50 core items
+   <code>bash
+   python Code/extract_top_core_items.py</code></p>
+</li>
+<li>
+<p><strong>Step 2</strong>: Generate keyword revenue mapping
+   <code>bash
+   python Code/keyword_revenue_mapping.py</code></p>
+</li>
+<li>
+<p><strong>Step 3</strong>: Generate quantile master
+   <code>bash
+   python Code/generate_quantile_master.py</code></p>
+</li>
+<li>
+<p><strong>Step 4</strong>: Generate forecasts
+   <code>bash
+   python Code/generate_forecast_top50.py</code></p>
+</li>
+</ol>
+<p><strong>Note</strong>: Steps 1-3 can be run once and reused. Step 4 should be run regularly for updated forecasts.</p>
+<hr />
+<h2>Configuration</h2>
+<p><strong>File</strong>: <code>Code/config.env</code></p>
+<p><strong>Required Variables</strong>:
+- <code>SUPABASE_CONNECTION_STRING</code>: PostgreSQL connection string
+- <code>OPENAI_API_KEY</code> or <code>CLAUDE_API_KEY</code>: LLM API key
+- <code>LLM_PROVIDER</code>: <code>openai</code> or <code>claude</code>
+- <code>OPENAI_MODEL</code>: Model name (default: <code>gpt-4o</code>)
+- <code>CLAUDE_MODEL</code>: Model name (default: <code>claude-3-5-sonnet-20240620</code>)</p>
+<hr />
+<h2>Dependencies</h2>
+<p><strong>Python Packages</strong>:
+- <code>pandas</code>: Data manipulation
+- <code>psycopg2</code>: PostgreSQL database connection
+- <code>openpyxl</code>: Excel file generation and formatting
+- <code>keybert</code>: Keyword extraction
+- <code>sentence-transformers</code>: Embedding model for KeyBERT
+- <code>openai</code>: OpenAI API client (if using OpenAI)
+- <code>anthropic</code>: Claude API client (if using Claude)
+- <code>numpy</code>: Quantile calculations</p>
+<p><strong>Installation</strong>:</p>
+<pre><code class="language-bash">pip install pandas psycopg2-binary openpyxl keybert sentence-transformers openai anthropic numpy
+</code></pre>
+    </body>
+    </html>
+    
