@@ -1,0 +1,7 @@
+{
+  "model": "gpt-image-1",
+  "input_fidelity": "high",
+  "output_path": "jewelry_edit_output.png",
+  "jewelry_description": "delicate jewelry piece",
+  "prompt_template": "Place the jewelry onto the model so it looks naturally worn and proportionally correct. Maintain realistic lighting, shadows, and reflections that match the model image. Ensure the result feels premium and ready for an online shopping portal: clean, sharp, photorealistic, and attractive, with no distortion or artifacts. Keep the model's pose, facial features, and background consistent. Jewelry reference: {jewelry_description}."
+}

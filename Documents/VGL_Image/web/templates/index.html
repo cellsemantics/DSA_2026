@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jewelry Image Editor</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 960px;
+        margin: 32px auto;
+        padding: 0 16px;
+        color: #1f2933;
+      }
+      h1 {
+        margin-bottom: 8px;
+      }
+      .hint {
+        color: #52606d;
+        margin-bottom: 24px;
+      }
+      form {
+        display: grid;
+        gap: 16px;
+        padding: 16px;
+        border: 1px solid #d9e2ec;
+        border-radius: 8px;
+        background: #f8fafc;
+      }
+      label {
+        font-weight: 600;
+      }
+      input[type="text"],
+      input[type="password"],
+      input[type="file"],
+      textarea {
+        padding: 8px;
+        border: 1px solid #cbd2d9;
+        border-radius: 6px;
+        background: white;
+        font-family: inherit;
+        font-size: 14px;
+      }
+      textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+      button {
+        padding: 12px 16px;
+        border: none;
+        border-radius: 6px;
+        background: #2563eb;
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button:disabled {
+        background: #94a3b8;
+        cursor: not-allowed;
+      }
+      .preview {
+        margin-top: 24px;
+      }
+      .preview img {
+        max-width: 100%;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        background: #fff;
+      }
+      .error {
+        color: #b91c1c;
+        margin-top: 12px;
+      }
+      .success {
+        color: #047857;
+        margin-top: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Jewelry Image Editor</h1>
+    <p class="hint">
+      Upload a model image and a jewelry image to generate an e-commerce ready
+      composite.
+    </p>
+
+    <form id="edit-form">
+      <div>
+        <label for="model_image">Model image</label>
+        <input id="model_image" name="model_image" type="file" accept="image/*" required />
+      </div>
+      <div>
+        <label for="jewelry_image">Jewelry image</label>
+        <input
+          id="jewelry_image"
+          name="jewelry_image"
+          type="file"
+          accept="image/*"
+          required
+        />
+      </div>
+      <div>
+        <label for="jewelry_description">Jewelry description (optional)</label>
+        <input
+          id="jewelry_description"
+          name="jewelry_description"
+          type="text"
+          placeholder="e.g., gold pendant necklace"
+        />
+      </div>
+      <div>
+        <label for="output_name">Output filename (optional)</label>
+        <input id="output_name" name="output_name" type="text" placeholder="output.png" />
+      </div>
+      <div>
+        <label for="prompt_override">System prompt (editable)</label>
+        <textarea id="prompt_override" name="prompt_override">{{ prompt_template }}</textarea>
+        <div class="hint">
+          Edit this prompt if you want to change how the jewelry is applied.
+        </div>
+      </div>
+      <div>
+        <label for="api_key">OpenAI API key (optional)</label>
+        <input
+          id="api_key"
+          name="api_key"
+          type="password"
+          placeholder="sk-..."
+          autocomplete="off"
+        />
+        <div class="hint">
+          If provided, the key is used only for this request and not stored.
+        </div>
+      </div>
+      <button type="submit" id="submit-btn">Generate image</button>
+      <div id="status" class="success" role="status"></div>
+      <div id="error" class="error" role="alert"></div>
+    </form>
+
+    <div class="preview" id="preview" hidden>
+      <h2>Result</h2>
+      <img id="result-image" alt="Generated result" />
+    </div>
+
+    <script>
+      const form = document.getElementById("edit-form");
+      const submitBtn = document.getElementById("submit-btn");
+      const statusEl = document.getElementById("status");
+      const errorEl = document.getElementById("error");
+      const preview = document.getElementById("preview");
+      const resultImage = document.getElementById("result-image");
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        statusEl.textContent = "";
+        errorEl.textContent = "";
+        preview.hidden = true;
+        submitBtn.disabled = true;
+
+        const formData = new FormData(form);
+        try {
+          const response = await fetch("/api/edit", {
+            method: "POST",
+            body: formData,
+          });
+
+          const payload = await response.json();
+          if (!response.ok) {
+            throw new Error(payload.error || "Request failed.");
+          }
+
+          resultImage.src = `data:image/png;base64,${payload.image_base64}`;
+          preview.hidden = false;
+          statusEl.textContent = `Saved to ${payload.output_path}`;
+        } catch (err) {
+          errorEl.textContent = err.message;
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
+    </script>
+  </body>
+</html>
